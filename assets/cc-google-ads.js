@@ -1,4 +1,4 @@
-/* CLEAN-CITE — Google Ads: suivi des devis validés (30/10/2026)
+/* CLEAN-CITE — Google Ads: suivi des devis validés (correctif 30/10/2026)
  * Google Ads ID and label copied from the account screenshots.
  * Consentement explicite AVANT chargement du tag : mode basique.
  * NE PAS enregistrer de conversion à l'ouverture de /merci.html.
@@ -10,6 +10,7 @@
   const CONSENT_KEY = 'clean_cite_ads_consent_v1';
   const FORM_NAMES = new Set(['demande-devis', 'pre-devis-clean-cite', 'demande-devis-airbnb']);
   let adsReady = false;
+  let adsLoadPromise = null;
 
   function storedConsent() {
     try { return localStorage.getItem(CONSENT_KEY); } catch (error) { return null; }
@@ -18,12 +19,11 @@
     try { localStorage.setItem(CONSENT_KEY, value); } catch (error) { /* stockage bloqué */ }
   }
   function initGoogleTag() {
-    if (adsReady || storedConsent() !== 'accepted') return;
+    if (adsReady || storedConsent() !== 'accepted') return adsLoadPromise;
     adsReady = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-    // En mode basique, le tag n'est chargé qu'APRES acceptation explicite.
-    // Google Consent Mode v2 : pas de personnalisation ni de collecte avancée.
+    // Le tag reste désactivé tant que les cookies publicitaires sont refusés.
     window.gtag('consent', 'default', {
       ad_storage: 'granted',
       analytics_storage: 'denied',
@@ -35,7 +35,12 @@
     const js = document.createElement('script');
     js.async = true;
     js.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ADS_ID);
+    adsLoadPromise = new Promise(function (resolve) {
+      js.addEventListener('load', function () { resolve(true); }, {once: true});
+      js.addEventListener('error', function () { resolve(false); }, {once: true});
+    });
     document.head.appendChild(js);
+    return adsLoadPromise;
   }
 
   function showConsentPanel() {
@@ -93,31 +98,47 @@
     else if (storedConsent() !== 'refused') showConsentPanel();
   }
 
-  function redirectAfterSuccess() {
+  async function redirectAfterSuccess() {
     let redirected = false;
     function finish() {
       if (redirected) return;
       redirected = true;
       window.location.assign('/merci.html');
     }
-    // Refus du consentement = aucune requête publicitaire.
-    if (storedConsent() !== 'accepted' || typeof window.gtag !== 'function') {
-      finish(); return;
-    }
-    // Le formulaire a déjà été transmis et confirmé côté Netlify.
-    setTimeout(finish, 1600);
+    // Aucune conversion sans consentement, mais le devis reste accepté.
+    if (storedConsent() !== 'accepted') { finish(); return; }
     try {
+      // Un chargement asynchrone peut être encore en cours après le clic « Accepter ».
+      // Attendre sa fin évite de quitter la page avant que la balise soit prête.
+      const loading = adsLoadPromise || initGoogleTag();
+      if (loading) {
+        const loaded = await Promise.race([
+          loading,
+          new Promise(function (resolve) { setTimeout(function () { resolve(false); }, 3000); })
+        ]);
+        if (!loaded) { finish(); return; }
+      }
+      if (storedConsent() !== 'accepted' || typeof window.gtag !== 'function') {
+        finish(); return;
+      }
+      // Cette instruction s'exécute uniquement après le POST Netlify confirmé.
+      // Attendre le callback Google (avec temporisation de secours) avant redirection.
+      setTimeout(finish, 3500);
       window.gtag('event', 'conversion', {
         send_to: CONVERSION_ID,
         value: 1,
         currency: 'EUR',
         event_callback: finish,
-        event_timeout: 1400
+        event_timeout: 3200
       });
-    } catch (error) { finish(); }
+    } catch (error) {
+      finish();
+    }
   }
 
   function activateForms() {
+    // Netlify retire data-netlify="true" du HTML publie apres detection du formulaire.
+    // Selectionner les formulaires par leur nom, qui est conserve au deploiement.
     document.querySelectorAll('form[name]').forEach(function (form) {
       if (!FORM_NAMES.has(form.getAttribute('name')) || form.dataset.ccAdsBound) return;
       form.dataset.ccAdsBound = '1';

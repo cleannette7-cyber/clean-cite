@@ -1,0 +1,41 @@
+CLEAN-CITÉ — CORRECTIF CIBLÉ GOOGLE ADS (03/11/2026)
+=====================================================
+SOURCE : archive « clean-cite-main (6).zip » transmise par l’utilisateur.
+
+ANOMALIE CONCRÈTE IDENTIFIÉE
+- Le site référence /assets/cc-google-ads.js sur 28 pages.
+- Dans l’archive, ce fichier assets/ contient une ANCIENNE version sans attente du chargement de la balise.
+- Une version plus récente avec attente asynchrone avant redirection figure au contraire à la racine,
+  sous « cc-google-ads.js », sans être appelée par les pages HTML.
+- La configuration Netlify impose un cache très long (immutable) pour /assets/*.
+- La page d’accueil utilise un numéro de version « fix4 » dans l’URL,
+  mais le fichier assets/ reste l’ancienne version.
+
+CE QUE CONTIENT CE CORRECTIF
+1. assets/cc-google-ads.js est remplacé par le script plus récent DÉJÀ PRÉSENT dans votre archive,
+   sans changer l’ID Ads, son libellé, les formulaires, la gestion du consentement ou le calcul.
+2. Les 28 pages HTML qui chargent ce JS ont uniquement leur paramètre de version changé
+   en ?v=20261103-fix5 afin de contourner le cache.
+3. Aucun dossier admin/, fichier Netlify functions, tarifs, devis, formulaires, images ou styles
+   n’a été modifié dans cette archive de correctif.
+
+DÉPLOIEMENT
+- Sauvegarder le dépôt GitHub actuel.
+- Décompresser cette archive sur ordinateur.
+- Sur GitHub, remplacer /assets/cc-google-ads.js par celui du dossier assets/.
+- Remplacer les pages HTML correspondantes à la racine par celles-ci,
+  uniquement si la base GitHub est bien celle du ZIP analysé. Ne pas écraser de modifications plus récentes.
+- Commit changes et attendre la mention Published dans Netlify.
+- Contrôler dans le navigateur que la page charge
+  /assets/cc-google-ads.js?v=20261103-fix5
+- Vérifier que Netlify reçoit une demande test. Avec consentement publicitaire donné,
+  vérifier UN événement conversion après POST réussi ; sans formulaire aucun événement conversion.
+- Ne pas publier la campagne avant vérification du suivi réel et du consentement.
+
+LIMITES
+- Ce correctif règle la divergence de version identifiée dans les fichiers fournis.
+- Il ne peut PAS garantir à lui seul que l’indicateur « Inactive » de Google Ads deviendra « Active ».
+  Google Ads réalise une validation distincte de l’envoi d’un événement observé par Tag Assistant.
+- Aucun appel publicitaire réel ni accès au compte Google Ads/Netlify n’a été effectué.
+- L’état de consentement ad_user_data est conservé à « denied » tel que dans le code source.
+- Les demandes générées par Gemini restent hors du suivi de conversion de ce script.
