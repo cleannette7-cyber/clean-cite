@@ -7,7 +7,7 @@
   'use strict';
   const ADS_ID = 'AW-18531816572';
   const CONVERSION_ID = 'AW-18531816572/T6fDCOT4ya4dEPyo1IRF';
-  const CONSENT_KEY = 'clean_cite_ads_consent_v1';
+  const CONSENT_KEY = 'clean_cite_ads_consent_v2';
   const FORM_NAMES = new Set(['demande-devis', 'pre-devis-clean-cite', 'demande-devis-airbnb']);
   let adsReady = false;
   let adsLoadPromise = null;
@@ -23,11 +23,12 @@
     adsReady = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-    // Le tag reste désactivé tant que les cookies publicitaires sont refusés.
+    // Ce bloc n'est exécuté qu'APRES consentement explicitement accepté.
+    // ad_personalization reste refusee (pas de remarketing).
     window.gtag('consent', 'default', {
       ad_storage: 'granted',
       analytics_storage: 'denied',
-      ad_user_data: 'denied',
+      ad_user_data: 'granted', // après accord explicite pour la mesure publicitaire,
       ad_personalization: 'denied'
     });
     window.gtag('js', new Date());
@@ -52,6 +53,8 @@
     panel.setAttribute('aria-label', 'Choix des cookies publicitaires');
     panel.innerHTML = '<strong>Cookies publicitaires</strong>' +
       '<p>Avec votre accord, Clean-Cité utilise Google Ads pour mesurer les demandes de devis issues de ses annonces. ' +
+      'Certaines informations liées à votre visite et à l’envoi de votre demande sont transmises à Google pour cette mesure. ' +
+      'Ce script ne transmet ni le nom, ni l’e-mail, ni le téléphone, ni le message saisis dans le formulaire. ' +
       'Vous pouvez refuser sans empêcher l’utilisation du site. ' +
       '<a href="/confidentialite.html">En savoir plus</a>.</p>' +
       '<div class="cc-ads-actions"><button type="button" data-choice="refused">Refuser</button>' +
