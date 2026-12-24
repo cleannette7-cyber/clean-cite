@@ -1,0 +1,5 @@
+Clean-Cité — ajout du chat HubSpot (24/12/2026)
+Dézipper et téléverser le contenu dans le dépôt existant. Netlify redéploie.
+Dans HubSpot, configurer le chatflow pour clean-cite.org, le publier et choisir le côté gauche si proposé. Le code CSS tente également de placer le widget à gauche ; vérifier le rendu réel sur mobile et ordinateur.
+Sur le site, cliquer sur Chat avec notre équipe puis Accepter et ouvrir. Vérifier ensuite l'installation dans HubSpot. Le script ne se charge pas avant accord ; une vérification automatique sans consentement peut donc échouer. Tester aussi le refus et le retrait d'accord. Gemini reste inchangé. Les pages admin, espace-client, planning et modèle de page ne chargent pas HubSpot.
+Vérifier dans HubSpot les paramètres de cookies, de suivi, de conservation et de confidentialité avant mise en production. Aucun test de conversation réelle n'a été effectué.
