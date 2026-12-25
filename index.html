@@ -869,11 +869,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <link rel="stylesheet" href="/assets/optimisations-mobile-seo-devis.css?v=20261021-menu2">
 <script defer src="/assets/cc-google-ads.js?v=20261103-fix5"></script>
 <link rel="stylesheet" href="/assets/cc-public-20261225.css">
+<link rel="stylesheet" href="/assets/cc-v3.css">
 </head>
 <body class="clean-cite-home">
 
 <!-- NAV -->
-<nav aria-label="Navigation principale">
+<nav class="cc-v3-nav" aria-label="Navigation principale"><a class="cc-v3-brand" href="/"><img src="/images/logo-clean-cite.png?v=5" width="48" height="48" alt="">Clean-Cité</a><details class="cc-v3-menu" open><summary>Menu</summary><div class="cc-v3-links"><details class="cc-v3-services"><summary>Prestations</summary><div><a href="/nettoyage-bureaux.html">Bureaux et locaux</a><a href="/nettoyage-parties-communes.html">Copropriétés</a><a href="/sortie-de-poubelles.html">Sortie de poubelles</a><a href="/nettoyage-chantier-en-cours.html">Chantier en cours</a><a href="/nettoyage-fin-de-chantier.html">Fin de chantier</a><a href="/nettoyage-airbnb.html">Airbnb et conciergeries</a><a href="/remise-en-etat.html">Remise en état</a><a href="/nettoyage-vitrines.html">Vitres et vitrines</a><a href="/nettoyage-parkings-garages.html">Parkings et garages</a><a href="/nettoyage-tapis-canapes.html">Tapis et canapés</a><a href="/nettoyage-terrasses.html">Terrasses</a><a href="/index.html#abonnement">Abonnements syndic</a></div></details><a href="/index.html#zones">Zones</a><a href="/avant-apres.html">Réalisations</a><a href="/espace-client.html">Espace client</a><a class="cc-v3-cta" href="/index.html#contact">Demander un devis</a></div></details></nav><div class="cc-v3-legacy" hidden><nav aria-label="Navigation principale">
   <a href="index.html" class="nav-brand">
     <img src="images/logo-clean-cite.png?v=5" class="nav-city-logo" alt="Logo Clean-Cité" width="54" height="54" decoding="async">
     <div class="nav-logo">CLEAN-<span>CITÉ</span></div>
@@ -919,7 +920,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <a href="#contact" onclick="closeMobile()">Contact</a>
     <a href="#" class="nav-cta" onclick="openDevis();return false;">Pré-devis</a>
   </div>
-</nav>
+</nav></div>
 
 <!-- HERO -->
 <section class="hero" id="accueil">
@@ -1145,7 +1146,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 </section>
 
 <!-- WHY -->
-<section class="why" id="why">
+<section class="cc-v3-local"><h2>Une prestation adaptée à votre activité</h2><p>Entreprises, syndics, conciergeries et commerces : choisissez votre besoin ou demandez un contrat régulier.</p><div class="cc-v3-cards"><a href="/nettoyage-bureaux.html">Bureaux et locaux</a><a href="/nettoyage-parties-communes.html">Copropriétés</a><a href="/nettoyage-fin-de-chantier.html">Fin de chantier</a><a href="/nettoyage-airbnb.html">Airbnb et conciergeries</a><a href="/nettoyage-vitrines.html">Vitres et vitrines</a><a href="/nettoyage-parkings-garages.html">Parkings et garages</a></div><p><a href="#contact">Parlons de votre contrat de nettoyage</a></p></section><section class="why" id="why">
   <span class="section-label">Pourquoi choisir Clean-Cité</span>
   <h2 class="section-title">ENTREPRISE DE NETTOYAGE FIABLE À BOBIGNY</h2>
   <p class="section-sub">Clean-Cité accompagne les professionnels, syndics et particuliers avec des interventions rapides, soignées et adaptées à chaque surface.</p>
@@ -1314,7 +1315,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   <p style="display:none;"><label>Ne pas remplir : <input name="bot-field"></label></p>
   <input type="hidden" name="subject" value="Nouvelle demande de devis Clean-Cité">
 
-  <h3>DEMANDE DE DEVIS NETTOYAGE</h3>
+  <h3>DEMANDE DE DEVIS NETTOYAGE</h3><div class="form-group"><label>Votre profil<select name="profil_client" required><option value="">Sélectionnez votre profil</option><option>Entreprise / bureaux</option><option>Syndic / bailleur</option><option>Entreprise BTP</option><option>Agence immobilière</option><option>Conciergerie Airbnb</option><option>Commerce</option><option>Entrepôt / logistique</option><option>Particulier</option><option>Autre</option></select></label></div><div class="form-group"><label>Société (si applicable)<input name="societe" autocomplete="organization"></label></div><div class="form-group"><label>Fréquence<select name="frequence" required><option value="">Sélectionnez</option><option>Ponctuelle</option><option>Contrat régulier</option><option>À définir</option></select></label></div><div class="form-group"><label>Surface approximative (m², facultatif)<input name="surface_m2" type="number" min="1"></label></div>
 
   <div class="form-group">
     <label for="contact-nom">Votre nom</label>
@@ -1338,22 +1339,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
   <div class="form-group">
     <label for="contact-service">Type de service</label>
-    <select id="contact-service" name="type_service" required>
-      <option value="">Sélectionnez un service</option>
-      <option>Chantier en cours</option>
-      <option>Fin de chantier</option>
-      <option>Nettoyage de bureaux</option>
-      <option>Airbnb / location courte durée</option>
-      <option>Sortie de poubelles</option>
-      <option>Tapis & canapés</option>
-      <option>Terrasses</option>
-      <option>Vitrines</option>
-      <option>Gestion des clés</option>
-      <option>Parties communes</option>
-<option>Parkings et garages</option>
-<option>Remise en état</option>
-<option>Autre</option>
-    </select>
+    <select id="contact-service" name="type_service" required><option value="">Sélectionnez un service</option><option>Bureaux et locaux</option><option>Copropriétés</option><option>Sortie de poubelles</option><option>Chantier en cours</option><option>Fin de chantier</option><option>Airbnb et conciergeries</option><option>Remise en état</option><option>Vitres et vitrines</option><option>Parkings et garages</option><option>Tapis et canapés</option><option>Terrasses</option><option>Gestion des clés</option><option>Autre</option></select>
   </div>
 
   <div class="form-group">
@@ -2112,6 +2098,6 @@ if('IntersectionObserver' in window){ const obs=new IntersectionObserver(entries
 
 <!-- Assistant IA Clean-Cité Gemini -->
 <script defer src="/assets/assistant-gemini.js?v=10"></script>
-<script defer src="/assets/hubspot-chat-20261224-v2.js"></script>
-</body>
+<script defer src="/assets/hubspot-chat-v3.js"></script>
+<script defer src="/assets/cc-v3.js"></script></body>
 </html>

@@ -15,6 +15,97 @@ const COMPANY = {
 };
 
 export const PROSPECT_CATEGORIES = Object.freeze({
+  btp: {label: 'Entreprises BTP', keyword: 'entreprise générale bâtiment', initialSubject: 'Nettoyage professionnel à {{ville}} — Clean-Cité', initialBody: `Bonjour,
+
+Clean-Cité, basée à Bobigny, propose le nettoyage de fin de chantier et remise au propre avant livraison en Île-de-France. Avez-vous un besoin ponctuel ou régulier à étudier ? Nous pouvons établir un devis adapté à vos contraintes.
+
+Bien cordialement,
+Clean-Cité
+07 66 53 61 54
+https://clean-cite.org`, followupBody: `Bonjour,
+
+Je reviens vers vous concernant notre proposition de nettoyage de fin de chantier et remise au propre avant livraison. Si un besoin se présente, nous restons disponibles pour en discuter.
+
+Bien cordialement,
+Clean-Cité
+07 66 53 61 54
+https://clean-cite.org`},
+  renovation: {label: 'Entreprises de rénovation', keyword: 'entreprise rénovation bâtiment', initialSubject: 'Nettoyage professionnel à {{ville}} — Clean-Cité', initialBody: `Bonjour,
+
+Clean-Cité, basée à Bobigny, propose le nettoyage après travaux en Île-de-France. Avez-vous un besoin ponctuel ou régulier à étudier ? Nous pouvons établir un devis adapté à vos contraintes.
+
+Bien cordialement,
+Clean-Cité
+07 66 53 61 54
+https://clean-cite.org`, followupBody: `Bonjour,
+
+Je reviens vers vous concernant notre proposition de nettoyage après travaux. Si un besoin se présente, nous restons disponibles pour en discuter.
+
+Bien cordialement,
+Clean-Cité
+07 66 53 61 54
+https://clean-cite.org`},
+  bureaux: {label: 'Gestionnaires de bureaux', keyword: 'centre affaires bureaux', initialSubject: 'Nettoyage professionnel à {{ville}} — Clean-Cité', initialBody: `Bonjour,
+
+Clean-Cité, basée à Bobigny, propose le entretien régulier des bureaux et sanitaires en Île-de-France. Avez-vous un besoin ponctuel ou régulier à étudier ? Nous pouvons établir un devis adapté à vos contraintes.
+
+Bien cordialement,
+Clean-Cité
+07 66 53 61 54
+https://clean-cite.org`, followupBody: `Bonjour,
+
+Je reviens vers vous concernant notre proposition de entretien régulier des bureaux et sanitaires. Si un besoin se présente, nous restons disponibles pour en discuter.
+
+Bien cordialement,
+Clean-Cité
+07 66 53 61 54
+https://clean-cite.org`},
+  logistique: {label: 'Entrepôts et logisticiens', keyword: 'entreprise logistique entrepôt', initialSubject: 'Nettoyage professionnel à {{ville}} — Clean-Cité', initialBody: `Bonjour,
+
+Clean-Cité, basée à Bobigny, propose le entretien des locaux et zones de circulation en Île-de-France. Avez-vous un besoin ponctuel ou régulier à étudier ? Nous pouvons établir un devis adapté à vos contraintes.
+
+Bien cordialement,
+Clean-Cité
+07 66 53 61 54
+https://clean-cite.org`, followupBody: `Bonjour,
+
+Je reviens vers vous concernant notre proposition de entretien des locaux et zones de circulation. Si un besoin se présente, nous restons disponibles pour en discuter.
+
+Bien cordialement,
+Clean-Cité
+07 66 53 61 54
+https://clean-cite.org`},
+  commerces: {label: 'Commerces', keyword: 'commerce magasin', initialSubject: 'Nettoyage professionnel à {{ville}} — Clean-Cité', initialBody: `Bonjour,
+
+Clean-Cité, basée à Bobigny, propose le entretien des locaux et vitrines en Île-de-France. Avez-vous un besoin ponctuel ou régulier à étudier ? Nous pouvons établir un devis adapté à vos contraintes.
+
+Bien cordialement,
+Clean-Cité
+07 66 53 61 54
+https://clean-cite.org`, followupBody: `Bonjour,
+
+Je reviens vers vous concernant notre proposition de entretien des locaux et vitrines. Si un besoin se présente, nous restons disponibles pour en discuter.
+
+Bien cordialement,
+Clean-Cité
+07 66 53 61 54
+https://clean-cite.org`},
+  promoteurs: {label: 'Promoteurs immobiliers', keyword: 'promoteur immobilier', initialSubject: 'Nettoyage professionnel à {{ville}} — Clean-Cité', initialBody: `Bonjour,
+
+Clean-Cité, basée à Bobigny, propose le nettoyage avant livraison des locaux en Île-de-France. Avez-vous un besoin ponctuel ou régulier à étudier ? Nous pouvons établir un devis adapté à vos contraintes.
+
+Bien cordialement,
+Clean-Cité
+07 66 53 61 54
+https://clean-cite.org`, followupBody: `Bonjour,
+
+Je reviens vers vous concernant notre proposition de nettoyage avant livraison des locaux. Si un besoin se présente, nous restons disponibles pour en discuter.
+
+Bien cordialement,
+Clean-Cité
+07 66 53 61 54
+https://clean-cite.org`},
+
   airbnb: {
     label: 'Conciergeries Airbnb',
     keyword: 'conciergerie Airbnb',

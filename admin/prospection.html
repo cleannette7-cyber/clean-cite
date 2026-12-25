@@ -42,7 +42,7 @@
         </div>
         <div id="setupNotice" class="notice hidden"></div>
         <div class="searchgrid">
-          <div class="field"><label for="category">Type de prospect</label><select id="category"><option value="airbnb">Conciergeries Airbnb</option><option value="syndic">Syndics de copropriété</option><option value="gestionnaire_copropriete">Gestionnaires de copropriété</option><option value="administrateur_biens">Administrateurs de biens</option><option value="agence_immobiliere">Agences immobilières</option></select></div>
+          <div class="field"><label for="category">Type de prospect</label><select id="category"><option value="airbnb">Conciergeries Airbnb</option><option value="syndic">Syndics de copropriété</option><option value="gestionnaire_copropriete">Gestionnaires de copropriété</option><option value="administrateur_biens">Administrateurs de biens</option><option value="agence_immobiliere">Agences immobilières</option><option value="btp">Entreprises BTP</option><option value="renovation">Entreprises de rénovation</option><option value="bureaux">Gestionnaires de bureaux</option><option value="logistique">Entrepôts et logisticiens</option><option value="commerces">Commerces</option><option value="promoteurs">Promoteurs immobiliers</option></select></div>
           <div class="field"><label for="location">Ville, département ou région</label><input id="location" value="Île-de-France" maxlength="160" placeholder="Ex. Paris, 93, Île-de-France"></div>
           <div class="field"><label for="searchLimit">Résultats maximum</label><select id="searchLimit"><option value="10">10</option><option value="20" selected>20</option><option value="40">40</option></select></div>
           <button id="searchBtn" class="btn gold">🔎 Lancer la recherche</button>
@@ -55,7 +55,7 @@
 
       <section class="panel">
         <div class="toolbar">
-          <div class="left"><h2 style="margin:0">2. Vérifier et envoyer</h2><select id="activityFilter" class="activity-filter" aria-label="Filtrer les prospects par activité"><option value="all">Toutes les activités</option><option value="airbnb">Conciergeries Airbnb</option><option value="syndic">Syndics de copropriété</option><option value="gestionnaire_copropriete">Gestionnaires de copropriété</option><option value="administrateur_biens">Administrateurs de biens</option><option value="agence_immobiliere">Agences immobilières</option><option value="unclassified">À classer</option></select><div class="filters" id="filters"></div></div>
+          <div class="left"><h2 style="margin:0">2. Vérifier et envoyer</h2><select id="activityFilter" class="activity-filter" aria-label="Filtrer les prospects par activité"><option value="all">Toutes les activités</option><option value="airbnb">Conciergeries Airbnb</option><option value="syndic">Syndics de copropriété</option><option value="gestionnaire_copropriete">Gestionnaires de copropriété</option><option value="administrateur_biens">Administrateurs de biens</option><option value="agence_immobiliere">Agences immobilières</option><option value="unclassified">À classer</option><option value="btp">Entreprises BTP</option><option value="renovation">Entreprises de rénovation</option><option value="bureaux">Gestionnaires de bureaux</option><option value="logistique">Entrepôts et logisticiens</option><option value="commerces">Commerces</option><option value="promoteurs">Promoteurs immobiliers</option></select><div class="filters" id="filters"></div></div>
           <div class="right"><button id="selectAllBtn" class="btn light small">Tout sélectionner</button><button id="followupsBtn" class="btn light">↻ Vérifier les relances</button><button id="sendBtn" class="btn primary">✉️ Envoyer aux prospects sélectionnés</button></div>
         </div>
         <div id="prospects" class="prospects"><div class="empty">Chargement des prospects…</div></div>
@@ -83,7 +83,7 @@
 <script>
 const ADMIN_EMAILS=new Set(['cleannette7@gmail.com','nettoyage-pro@clean-cite.org']);
 const $=id=>document.getElementById(id);
-const categoryDefs={airbnb:{label:'Conciergeries Airbnb'},syndic:{label:'Syndics de copropriété'},gestionnaire_copropriete:{label:'Gestionnaires de copropriété'},administrateur_biens:{label:'Administrateurs de biens'},agence_immobiliere:{label:'Agences immobilières'}};
+const categoryDefs={btp:{label:'Entreprises BTP'},renovation:{label:'Entreprises de rénovation'},bureaux:{label:'Gestionnaires de bureaux'},logistique:{label:'Entrepôts et logisticiens'},commerces:{label:'Commerces'},promoteurs:{label:'Promoteurs immobiliers'},airbnb:{label:'Conciergeries Airbnb'},syndic:{label:'Syndics de copropriété'},gestionnaire_copropriete:{label:'Gestionnaires de copropriété'},administrateur_biens:{label:'Administrateurs de biens'},agence_immobiliere:{label:'Agences immobilières'}};
 const savedProspectingMailbox=localStorage.getItem('clean-cite-prospecting-mailbox');
 let prospectingMailbox=savedProspectingMailbox==='legacy'?'legacy':'workspace';
 const state={prospects:[],settings:null,filter:'all',activityFilter:'all',currentCategory:'airbnb',selected:new Set(),placesConfigured:false,gmailConnected:false};

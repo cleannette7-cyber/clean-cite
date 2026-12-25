@@ -424,9 +424,10 @@ footer p{opacity:.9;margin:6px 0}
 <link rel="stylesheet" href="/assets/conversion-devis.css?v=20261022">
 <script defer src="/assets/cc-google-ads.js?v=20261103-fix5"></script>
 <link rel="stylesheet" href="/assets/cc-public-20261225.css">
+<link rel="stylesheet" href="/assets/cc-v3.css">
 </head>
 <body>
-<nav aria-label="Navigation principale">
+<nav class="cc-v3-nav" aria-label="Navigation principale"><a class="cc-v3-brand" href="/"><img src="/images/logo-clean-cite.png?v=5" width="48" height="48" alt="">Clean-Cité</a><details class="cc-v3-menu" open><summary>Menu</summary><div class="cc-v3-links"><details class="cc-v3-services"><summary>Prestations</summary><div><a href="/nettoyage-bureaux.html">Bureaux et locaux</a><a href="/nettoyage-parties-communes.html">Copropriétés</a><a href="/sortie-de-poubelles.html">Sortie de poubelles</a><a href="/nettoyage-chantier-en-cours.html">Chantier en cours</a><a href="/nettoyage-fin-de-chantier.html">Fin de chantier</a><a href="/nettoyage-airbnb.html">Airbnb et conciergeries</a><a href="/remise-en-etat.html">Remise en état</a><a href="/nettoyage-vitrines.html">Vitres et vitrines</a><a href="/nettoyage-parkings-garages.html">Parkings et garages</a><a href="/nettoyage-tapis-canapes.html">Tapis et canapés</a><a href="/nettoyage-terrasses.html">Terrasses</a><a href="/index.html#abonnement">Abonnements syndic</a></div></details><a href="/index.html#zones">Zones</a><a href="/avant-apres.html">Réalisations</a><a href="/espace-client.html">Espace client</a><a class="cc-v3-cta" href="/index.html#contact">Demander un devis</a></div></details></nav><div class="cc-v3-legacy" hidden><nav aria-label="Navigation principale">
 <a class="nav-brand" href="index.html">
 <img alt="Logo Clean-Cité" class="nav-city-logo" decoding="async" height="54" src="images/logo-clean-cite.png?v=5" width="54"/>
 <div class="nav-logo">CLEAN-<span>CITÉ</span></div>
@@ -456,7 +457,7 @@ footer p{opacity:.9;margin:6px 0}
 <a href="#contact" onclick="closeMobile()">Contact</a>
 <a class="nav-cta" href="#devis" onclick="closeMobile()">Pré-devis</a>
 </div>
-</nav>
+</nav></div>
 <section class="hero" id="accueil">
 <div class="hero-content">
 <div class="hero-badge">✦ NETTOYAGE DE TERRASSES — BOBIGNY 93 — ÎLE-DE-FRANCE</div>
@@ -656,12 +657,12 @@ footer p{opacity:.9;margin:6px 0}
 <div class="cinfo"><div class="cicon">📍</div><div><strong>Adresse</strong><span>149 rue de Paris, Bobigny 93000</span></div></div>
 <div class="cinfo"><div class="cicon">👤</div><div><strong>Contact</strong><span>Traore Fousseyni</span></div></div>
 </div>
-<form action="/merci.html" class="cform" data-netlify="true" method="POST" name="demande-devis">
+<form action="/merci.html" class="cform" data-netlify="true" method="POST" name="demande-devis" data-netlify-honeypot="bot-field"><p hidden><label>Ne pas remplir<input name="bot-field"></label></p>
 <input name="form-name" type="hidden" value="demande-devis"/>
 <input type="hidden" name="page_origine" value="nettoyage-terrasses.html">
 <input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_term" value=""><input type="hidden" name="utm_content" value="">
 <input name="subject" type="hidden" value="Demande de devis - Nettoyage terrasses Clean-Cité"/>
-<h3>DEMANDE DE DEVIS TERRASSE</h3>
+<h3>DEMANDE DE DEVIS TERRASSE</h3><div class="form-group"><label>Votre profil<select name="profil_client" required><option value="">Sélectionnez votre profil</option><option>Entreprise / bureaux</option><option>Syndic / bailleur</option><option>Entreprise BTP</option><option>Agence immobilière</option><option>Conciergerie Airbnb</option><option>Commerce</option><option>Entrepôt / logistique</option><option>Particulier</option><option>Autre</option></select></label></div><div class="form-group"><label>Société (si applicable)<input name="societe" autocomplete="organization"></label></div><div class="form-group"><label>Fréquence<select name="frequence" required><option value="">Sélectionnez</option><option>Ponctuelle</option><option>Contrat régulier</option><option>À définir</option></select></label></div><div class="form-group"><label>Surface approximative (m², facultatif)<input name="surface_m2" type="number" min="1"></label></div><div class="form-group"><label>Ville / adresse d’intervention<input name="ville_adresse" required autocomplete="address-level2"></label></div>
 <div class="form-group">
 <label>Votre nom</label>
 <input name="nom" placeholder="Jean Dupont" required="" type="text"/>
@@ -676,19 +677,7 @@ footer p{opacity:.9;margin:6px 0}
 </div>
 <div class="form-group">
 <label>Type de service</label>
-<select name="type_service" required="">
-<option value="">Sélectionnez un service</option>
-<option>Chantier en cours</option>
-<option>Fin de chantier</option>
-<option>Nettoyage de bureaux</option>
-<option>Airbnb / location courte durée</option>
-<option>Sortie de poubelles</option>
-<option>Tapis &amp; canapés</option>
-<option selected="">Terrasses</option>
-<option>Vitrines</option>
-<option>Gestion des clés</option>
-<option>Autre</option>
-</select>
+<select name="type_service" required=""><option value="">Sélectionnez un service</option><option>Bureaux et locaux</option><option>Copropriétés</option><option>Sortie de poubelles</option><option>Chantier en cours</option><option>Fin de chantier</option><option>Airbnb et conciergeries</option><option>Remise en état</option><option>Vitres et vitrines</option><option>Parkings et garages</option><option>Tapis et canapés</option><option>Terrasses</option><option>Gestion des clés</option><option>Autre</option></select>
 </div>
 <div class="form-group"><label for="cc-ville-terrasse">Ville d’intervention *</label><input id="cc-ville-terrasse" name="ville" type="text" placeholder="Ex. : Bobigny, Pantin..." required></div>
 <div class="form-group"><label for="cc-surface-terrasse">Surface approximative (m²)</label><input id="cc-surface-terrasse" name="surface_estimee" type="number" min="1" placeholder="Ex. : 45"></div>
@@ -775,6 +764,6 @@ Merci.`;
 <script defer="" src="/assets/assistant-gemini.js?v=10"></script>
 <div class="cc-mobile-action" aria-label="Actions rapides"><a href="#contact">Devis gratuit</a><a href="tel:+33766536154">Appeler</a></div>
 <script defer src="/assets/conversion-devis.js?v=20261022"></script>
-<script defer src="/assets/hubspot-chat-20261224-v2.js"></script>
-</body>
+<script defer src="/assets/hubspot-chat-v3.js"></script>
+<script defer src="/assets/cc-v3.js"></script></body>
 </html>

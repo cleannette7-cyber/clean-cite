@@ -14,3 +14,6 @@ http://clean-cite.org/* https://clean-cite.org/:splat 301!
 /conditions /conditions-utilisation.html 301!
 /conditions.html /conditions-utilisation.html 301!
 /mentions-legales /mentions-legales.html 301!
+
+/data/planning.json /404.html 404!
+/modele-page-ville-a-dupliquer.html /404.html 404!
