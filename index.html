@@ -868,6 +868,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   <!-- CLEAN-CITE DEPLOY VERSION: AIRBNB-JIMMY-V8-2026-08-31 -->
 <link rel="stylesheet" href="/assets/optimisations-mobile-seo-devis.css?v=20261021-menu2">
 <script defer src="/assets/cc-google-ads.js?v=20261103-fix5"></script>
+<link rel="stylesheet" href="/assets/cc-public-20261225.css">
 </head>
 <body class="clean-cite-home">
 
@@ -938,7 +939,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     </div>
     <div class="hero-stats">
       <div><span class="stat-num">12</span><span class="stat-label">Services</span></div>
-      <div><span class="stat-num">100%</span><span class="stat-label">Satisfaction</span></div>
+      <div><span class="stat-num">Sur mesure</span><span class="stat-label">Prestations</span></div>
       <div><span class="stat-num">Pro</span><span class="stat-label">Équipement</span></div>
     </div>
   </div>
@@ -1267,21 +1268,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       <div class="svc-icon">📍</div>
       <h3>Nettoyage à Montreuil</h3>
       <p>Prestations de nettoyage professionnel à Montreuil pour bureaux, commerces, copropriétés et fins de chantier.</p>
-      <span class="svc-hint">Page à dupliquer</span>
+      <span class="svc-hint">Voir la page</span>
     </a>
 
     <a class="service-card fade-in" href="nettoyage-bondy.html" style="text-decoration:none;display:block;">
       <div class="svc-icon">📍</div>
       <h3>Nettoyage à Bondy</h3>
       <p>Interventions à Bondy pour entreprises, immeubles, vitrines et locaux professionnels.</p>
-      <span class="svc-hint">Page à dupliquer</span>
+      <span class="svc-hint">Voir la page</span>
     </a>
 
     <a class="service-card fade-in" href="nettoyage-noisy-le-sec.html" style="text-decoration:none;display:block;">
       <div class="svc-icon">📍</div>
       <h3>Nettoyage à Noisy-le-Sec</h3>
       <p>Nettoyage de bureaux, parties communes, vitrines et chantiers à Noisy-le-Sec.</p>
-      <span class="svc-hint">Page à dupliquer</span>
+      <span class="svc-hint">Voir la page</span>
     </a>
 
     <a class="service-card fade-in" href="nettoyage-ile-de-france.html" style="text-decoration:none;display:block;">
@@ -1348,7 +1349,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       <option>Terrasses</option>
       <option>Vitrines</option>
       <option>Gestion des clés</option>
-      <option>Autre</option>
+      <option>Parties communes</option>
+<option>Parkings et garages</option>
+<option>Remise en état</option>
+<option>Autre</option>
     </select>
   </div>
 
@@ -1365,7 +1369,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <footer>
   <div class="nav-logo">CLEAN-<span>CITÉ</span></div>
 <p>© 2026 Clean-Cité · Entreprise de nettoyage à Bobigny 93 · Traore Fousseyni · 149 rue de Paris, 93000 Bobigny</p>  <p>nettoyage-pro@clean-cite.org · 07 66 53 61 54 · Nettoyage professionnel en Île-de-France · <a href="/confidentialite.html" style="color:inherit">Confidentialité</a> · <a href="/conditions-utilisation.html" style="color:inherit">Conditions d’utilisation</a></p>
-</footer>
+<p class="cc-legal-links"><a href="/mentions-legales.html">Mentions légales</a> · <a href="/conditions-utilisation.html">Conditions d’utilisation</a> · <a href="/confidentialite.html">Confidentialité</a></p></footer>
 
 <!-- OVERLAY -->
 <div id="modal-overlay" onclick="closeAll()"></div>
@@ -1984,7 +1988,7 @@ Message : ${message}`;
     const src = pickImage(value);
     if(!src) return '';
     if(/^https?:\/\//i.test(src) || src.startsWith('data:')) return src;
-    if(src.startsWith('/')) return src;
+    if(src.startsWith('/')) return ({"/images/uploads/1000109920.jpg": "/images/uploads/1000109920-web-20261225.webp", "/images/uploads/img-20260626-wa0005-1-.jpg": "/images/uploads/img-20260626-wa0005-1--web-20261225.webp", "/images/uploads/20260611_104208.jpg": "/images/uploads/20260611_104208-web-20261225.webp", "/images/uploads/20260611_101345.jpg": "/images/uploads/20260611_101345-web-20261225.webp", "/images/uploads/20260611_104955.jpg": "/images/uploads/20260611_104955-web-20261225.webp", "/images/uploads/20260611_100741.jpg": "/images/uploads/20260611_100741-web-20261225.webp", "/images/uploads/img-20260626-wa0006.jpg": "/images/uploads/img-20260626-wa0006-web-20261225.webp", "/images/uploads/1000109939.jpg": "/images/uploads/1000109939-web-20261225.webp"})[src] || src;
     if(src.startsWith('images/') || src.startsWith('uploads/')) return '/' + src;
     return '/images/uploads/' + src;
   }
@@ -2040,7 +2044,7 @@ Message : ${message}`;
 
   function render(){
     if(!interventions.length){
-      grid.innerHTML = '<div class="proof-empty">Les réalisations publiées depuis l’espace administrateur apparaîtront ici automatiquement.</div>';
+      grid.innerHTML = '<div class="proof-empty">Découvrez prochainement nos nouvelles réalisations.</div>';
       return;
     }
     const pages = Math.max(1, Math.ceil(interventions.length / pageSize));

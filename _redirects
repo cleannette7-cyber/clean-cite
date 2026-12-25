@@ -10,3 +10,7 @@ http://clean-cite.org/* https://clean-cite.org/:splat 301!
 /nettoyage-terrasse.html /nettoyage-terrasses.html 301!
 /sortie-poubelles.html /sortie-de-poubelles.html 301!
 /tapis-canapes.html /nettoyage-tapis-canapes.html 301!
+
+/conditions /conditions-utilisation.html 301!
+/conditions.html /conditions-utilisation.html 301!
+/mentions-legales /mentions-legales.html 301!

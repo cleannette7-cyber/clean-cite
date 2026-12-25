@@ -756,6 +756,7 @@ footer p{font-size:.82rem;}
 <meta name="twitter:image" content="https://clean-cite.org/images/logo-clean-cite.png">
   <!-- CLEAN-CITE DEPLOY VERSION: AIRBNB-JIMMY-V8-2026-08-31 -->
 <script defer src="/assets/cc-google-ads.js?v=20261103-fix5"></script>
+<link rel="stylesheet" href="/assets/cc-public-20261225.css">
 </head>
 
 <body>
@@ -790,7 +791,7 @@ footer p{font-size:.82rem;}
     <p class="hero-sub">
       Découvrez les réalisations Clean-Cité : nettoyage de chantier en cours, fin de chantier,
       remise en état, bureaux, vitrines, tapis, canapés, terrasses, parties communes et locaux professionnels.
-      Les photos publiées depuis l’espace admin s’affichent automatiquement sur cette page.
+      
     </p>
 
     <div class="hero-btns">
@@ -819,8 +820,7 @@ footer p{font-size:.82rem;}
     <span class="section-label">Réalisations Clean-Cité</span>
     <h2 class="section-title">Des espaces remis au propre</h2>
     <p class="section-sub">
-      Cette page présente les transformations réalisées par Clean-Cité. Dès que vous ajoutez une intervention
-      dans l’espace admin avec une photo avant et une photo après, elle apparaît automatiquement ici.
+      Découvrez les résultats de nos interventions de nettoyage professionnel.
     </p>
   </div>
 
@@ -885,7 +885,7 @@ footer p{font-size:.82rem;}
 <footer>
   <div class="nav-logo">CLEAN-<span>CITÉ</span></div>
   <p>© 2026 Clean-Cité — SIRET : 989 248 554 00010 — Nettoyage professionnel en Île-de-France.</p>
-</footer>
+<p class="cc-legal-links"><a href="/mentions-legales.html">Mentions légales</a> · <a href="/conditions-utilisation.html">Conditions d’utilisation</a> · <a href="/confidentialite.html">Confidentialité</a></p></footer>
 <script>
 function toggleMobile(){
   const nav = document.getElementById('nav-right');
@@ -912,7 +912,7 @@ function normalizeUrl(src){
   src = pickImage(src);
   if(!src) return '';
   if(src.startsWith('http://') || src.startsWith('https://') || src.startsWith('data:')) return src;
-  if(src.startsWith('/')) return src;
+  if(src.startsWith('/')) return ({"/images/uploads/1000109920.jpg": "/images/uploads/1000109920-web-20261225.webp", "/images/uploads/img-20260626-wa0005-1-.jpg": "/images/uploads/img-20260626-wa0005-1--web-20261225.webp", "/images/uploads/20260611_104208.jpg": "/images/uploads/20260611_104208-web-20261225.webp", "/images/uploads/20260611_101345.jpg": "/images/uploads/20260611_101345-web-20261225.webp", "/images/uploads/20260611_104955.jpg": "/images/uploads/20260611_104955-web-20261225.webp", "/images/uploads/20260611_100741.jpg": "/images/uploads/20260611_100741-web-20261225.webp", "/images/uploads/img-20260626-wa0006.jpg": "/images/uploads/img-20260626-wa0006-web-20261225.webp", "/images/uploads/1000109939.jpg": "/images/uploads/1000109939-web-20261225.webp"})[src] || src;
   if(src.startsWith('images/') || src.startsWith('uploads/') || src.startsWith('data/')) return '/' + src;
   return '/images/uploads/' + src;
 }
@@ -929,7 +929,7 @@ function imageBlock(src, label, extraClass){
   if(finalSrc){
     return `<div class="ba-photo ${extraClass || ''}">
       <span>${label}</span>
-      <img src="${escapeHtml(finalSrc)}" alt="${label} intervention Clean-Cité" loading="lazy">
+      <img src="${escapeHtml(finalSrc)}" alt="${label} intervention Clean-Cité" loading="lazy" decoding="async">
     </div>`;
   }
   return `<div class="ba-photo ${extraClass || ''}">
@@ -964,7 +964,7 @@ function renderInterventions(items){
     grid.innerHTML = '';
     fallback.style.display = 'grid';
     status.style.display = 'block';
-    status.innerHTML = '<strong>Galerie en cours de publication :</strong> les photos avant/après ajoutées dans l’espace admin apparaîtront ici automatiquement après publication Netlify.';
+    status.innerHTML = '<strong>Galerie en cours de publication :</strong> de nouvelles réalisations seront présentées prochainement.';
     return;
   }
 
@@ -998,10 +998,10 @@ function renderInterventions(items){
   }).join('');
 }
 async function loadInterventions(){
-  const urls = ['/data/interventions.json','data/interventions.json','/interventions.json','interventions.json'];
+  const urls = ['/data/interventions.json'];
   for(const url of urls){
     try{
-      const response = await fetch(url, {cache:'no-store'});
+      const response = await fetch(url, {cache:'default', signal: AbortSignal.timeout(6000)});
       if(!response.ok) continue;
       const data = await response.json();
       renderInterventions(data);
