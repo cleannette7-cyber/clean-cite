@@ -4,21 +4,48 @@ http://clean-cite.org/* https://clean-cite.org/:splat 301!
 
 # Anciennes URL vers les formes propres
 /conditions /conditions-utilisation 301!
-/conditions.html /conditions-utilisation 301!
-/mentions-legales.html /mentions-legales 301!
 /sortie-poubelles /sortie-de-poubelles 301!
 /sortie-de-poubelles.htm /sortie-de-poubelles 301!
-/ile-de-france.html /nettoyage-ile-de-france 301!
-/chantier-en-cours.html /nettoyage-chantier-en-cours 301!
-/fin-de-chantier.html /nettoyage-fin-de-chantier 301!
-/nettoyage-terrasse.html /nettoyage-terrasses 301!
-/tapis-canapes.html /nettoyage-tapis-canapes 301!
-
+/ile-de-france /nettoyage-ile-de-france 301!
+/chantier-en-cours /nettoyage-chantier-en-cours 301!
+/fin-de-chantier /nettoyage-fin-de-chantier 301!
+/nettoyage-terrasse /nettoyage-terrasses 301!
+/tapis-canapes /nettoyage-tapis-canapes 301!
 /nettoyage-parkings /nettoyage-parkings-garages 301!
-/nettoyage-parkings.html /nettoyage-parkings-garages 301!
 
-# Toute ancienne URL .html vers sa forme propre
-/:page.html /:page 301!
+# Chaque ancienne URL .html vers sa forme propre
+/404.html /404 301!
+/avant-apres.html /avant-apres 301!
+/conditions-utilisation.html /conditions-utilisation 301!
+/confidentialite.html /confidentialite 301!
+/espace-client.html /espace-client 301!
+/index.html / 301!
+/mentions-legales.html /mentions-legales 301!
+/nettoyage-airbnb.html /nettoyage-airbnb 301!
+/nettoyage-aubervilliers.html /nettoyage-aubervilliers 301!
+/nettoyage-aulnay-sous-bois.html /nettoyage-aulnay-sous-bois 301!
+/nettoyage-bobigny.html /nettoyage-bobigny 301!
+/nettoyage-bondy.html /nettoyage-bondy 301!
+/nettoyage-bureaux.html /nettoyage-bureaux 301!
+/nettoyage-chantier-en-cours.html /nettoyage-chantier-en-cours 301!
+/nettoyage-drancy.html /nettoyage-drancy 301!
+/nettoyage-fin-de-chantier.html /nettoyage-fin-de-chantier 301!
+/nettoyage-ile-de-france.html /nettoyage-ile-de-france 301!
+/nettoyage-la-courneuve.html /nettoyage-la-courneuve 301!
+/nettoyage-le-bourget.html /nettoyage-le-bourget 301!
+/nettoyage-montreuil.html /nettoyage-montreuil 301!
+/nettoyage-noisy-le-sec.html /nettoyage-noisy-le-sec 301!
+/nettoyage-pantin.html /nettoyage-pantin 301!
+/nettoyage-paris.html /nettoyage-paris 301!
+/nettoyage-parkings-garages.html /nettoyage-parkings-garages 301!
+/nettoyage-parties-communes.html /nettoyage-parties-communes 301!
+/nettoyage-saint-denis.html /nettoyage-saint-denis 301!
+/nettoyage-tapis-canapes.html /nettoyage-tapis-canapes 301!
+/nettoyage-terrasses.html /nettoyage-terrasses 301!
+/nettoyage-vitrines.html /nettoyage-vitrines 301!
+/planning.html /planning 301!
+/remise-en-etat.html /remise-en-etat 301!
+/sortie-de-poubelles.html /sortie-de-poubelles 301!
 
 /data/planning.json /404 404!
 /modele-page-ville-a-dupliquer /404 404!
