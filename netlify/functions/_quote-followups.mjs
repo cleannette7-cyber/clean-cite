@@ -1,10 +1,12 @@
 import { createHash } from 'node:crypto';
-import { extractEmail, getConnection, getSettings, gmailFetch, headerMap, quoteStore, sendGmailMail } from './_gmail-common.mjs';
+import { MAILBOXES, activeMailbox, extractEmail, getConnection, getSettings, gmailFetch, headerMap, quoteStore, sendGmailMail, withMailbox } from './_gmail-common.mjs';
 import { markCentralQuoteFollowup, markCentralQuoteReplied } from './_admin-quotes.mjs';
 
 export const quoteId = (source, value) => `${source}-${createHash('sha256').update(String(value)).digest('hex').slice(0,32)}`;
 
-export async function recordQuote(record) {
+export const PROFESSIONAL_MAILBOX = 'workspace';
+
+async function recordQuoteInActiveMailbox(record) {
   const store = quoteStore();
   const clean = {
     id:record.id, source:record.source, email:extractEmail(record.email).toLowerCase(),
@@ -23,6 +25,13 @@ export async function recordQuote(record) {
     ? await store.setJSON(key, { ...clean, updatedAt:new Date().toISOString() }, { onlyIfMatch:current.etag })
     : await store.setJSON(key, clean, { onlyIfNew:true });
   return !!result.modified;
+}
+
+
+export async function recordQuote(record, mailbox) {
+  return mailbox
+    ? withMailbox(mailbox, () => recordQuoteInActiveMailbox(record))
+    : recordQuoteInActiveMailbox(record);
 }
 
 async function listQuotes(limit=100) {
@@ -45,7 +54,7 @@ export async function setQuotePaused(id,paused) {
   return updated;
 }
 
-export async function setQuoteFollowupState(id, state) {
+async function setQuoteFollowupStateInActiveMailbox(id, state) {
   if (!/^(gmail|admin)-[a-f0-9]{32}$/.test(String(id))) throw new Error('Référence de suivi invalide.');
   if (!['pending','paused','stopped'].includes(state)) throw new Error('État de relance invalide.');
   const store=quoteStore(), key=`quotes/${id}`;
@@ -58,7 +67,14 @@ export async function setQuoteFollowupState(id, state) {
   return updated;
 }
 
-export async function markQuoteFollowupSent(id, stage, at = new Date().toISOString(), messageId = '') {
+
+export async function setQuoteFollowupState(id, state, mailbox) {
+  return mailbox
+    ? withMailbox(mailbox, () => setQuoteFollowupStateInActiveMailbox(id, state))
+    : setQuoteFollowupStateInActiveMailbox(id, state);
+}
+
+async function markQuoteFollowupSentInActiveMailbox(id, stage, at = new Date().toISOString(), messageId = '') {
   if (!/^(gmail|admin)-[a-f0-9]{32}$/.test(String(id))) throw new Error('Référence de suivi invalide.');
   const store=quoteStore(), key=`quotes/${id}`;
   const current=await store.getWithMetadata(key,{type:'json',consistency:'strong'});
@@ -75,6 +91,13 @@ export async function markQuoteFollowupSent(id, stage, at = new Date().toISOStri
   const result=await store.setJSON(key,updated,{onlyIfMatch:current.etag});
   if (!result.modified) throw new Error('Le suivi a été modifié entre-temps. Recharge la liste.');
   return updated;
+}
+
+
+export async function markQuoteFollowupSent(id, stage, at = new Date().toISOString(), messageId = '', mailbox) {
+  return mailbox
+    ? withMailbox(mailbox, () => markQuoteFollowupSentInActiveMailbox(id, stage, at, messageId))
+    : markQuoteFollowupSentInActiveMailbox(id, stage, at, messageId);
 }
 
 function centralQuoteNumber(record) {
@@ -111,7 +134,7 @@ async function hasClientReplied(quote) {
   return false;
 }
 
-export async function runFollowups(now=new Date()) {
+async function runFollowupsForActiveMailbox(now=new Date()) {
   const settings=await getSettings();
   if (!settings.autoFollowups) return {enabled:false,checked:0,sent:0,replied:0};
   const connection=await getConnection();
@@ -164,4 +187,31 @@ export async function runFollowups(now=new Date()) {
     } catch(e) { console.error('clean-cite-followup',record.id,e); errors++; }
   }
   return {enabled:true,connected:true,checked,sent,replied,errors};
+}
+
+
+export function combineFollowupResults(results = {}) {
+  const values = Object.values(results);
+  return {
+    enabled: values.some((result) => result?.enabled),
+    connected: values.some((result) => result?.connected),
+    checked: values.reduce((sum, result) => sum + (Number(result?.checked) || 0), 0),
+    sent: values.reduce((sum, result) => sum + (Number(result?.sent) || 0), 0),
+    replied: values.reduce((sum, result) => sum + (Number(result?.replied) || 0), 0),
+    errors: values.reduce((sum, result) => sum + (Number(result?.errors) || 0), 0),
+    mailboxes: results,
+  };
+}
+
+export async function runFollowups(now = new Date(), mailboxes = MAILBOXES) {
+  const results = {};
+  for (const mailbox of mailboxes) {
+    try {
+      results[mailbox] = await withMailbox(mailbox, () => runFollowupsForActiveMailbox(now));
+    } catch (error) {
+      console.error('clean-cite-followup-mailbox', mailbox, error);
+      results[mailbox] = { enabled: true, connected: false, checked: 0, sent: 0, replied: 0, errors: 1 };
+    }
+  }
+  return combineFollowupResults(results);
 }
