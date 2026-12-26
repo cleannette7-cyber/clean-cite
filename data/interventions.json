@@ -26,6 +26,15 @@
       "description": "Nettoyage et évacuation des matériaux non exploitables.",
       "photo_avant": "/images/uploads/20260723_093309.jpg",
       "photo_apres": "/images/uploads/20260723_100404.jpg"
+    },
+    {
+      "publier": true,
+      "ville": "Aulney-Sous-Bois",
+      "titre": " Nettoyage partie commune ",
+      "type_prestation": "Chantier en cours",
+      "date": "2026-12-23",
+      "photo_avant": "/images/uploads/20260611_100741.jpg",
+      "photo_apres": "/images/uploads/20260611_101345-web-20261225.webp"
     }
   ]
 }
