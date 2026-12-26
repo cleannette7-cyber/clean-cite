@@ -1,19 +1,25 @@
-# Redirections SEO Clean-Cité
-/sortie-de-poubelles.htm /sortie-de-poubelles.html 301!
-/ile-de-france.html /nettoyage-ile-de-france.html 301!
+# Redirections SEO Clean-Cité — URLs propres sans .html (26/12/2026)
 https://www.clean-cite.org/* https://clean-cite.org/:splat 301!
 http://clean-cite.org/* https://clean-cite.org/:splat 301!
 
-# Anciennes URL conservées pour le référencement
-/chantier-en-cours.html /nettoyage-chantier-en-cours.html 301!
-/fin-de-chantier.html /nettoyage-fin-de-chantier.html 301!
-/nettoyage-terrasse.html /nettoyage-terrasses.html 301!
-/sortie-poubelles.html /sortie-de-poubelles.html 301!
-/tapis-canapes.html /nettoyage-tapis-canapes.html 301!
+# Anciennes URL vers les formes propres
+/conditions /conditions-utilisation 301!
+/conditions.html /conditions-utilisation 301!
+/mentions-legales.html /mentions-legales 301!
+/sortie-poubelles /sortie-de-poubelles 301!
+/sortie-de-poubelles.htm /sortie-de-poubelles 301!
+/ile-de-france.html /nettoyage-ile-de-france 301!
+/chantier-en-cours.html /nettoyage-chantier-en-cours 301!
+/fin-de-chantier.html /nettoyage-fin-de-chantier 301!
+/nettoyage-terrasse.html /nettoyage-terrasses 301!
+/tapis-canapes.html /nettoyage-tapis-canapes 301!
 
-/conditions /conditions-utilisation.html 301!
-/conditions.html /conditions-utilisation.html 301!
-/mentions-legales /mentions-legales.html 301!
+/nettoyage-parkings /nettoyage-parkings-garages 301!
+/nettoyage-parkings.html /nettoyage-parkings-garages 301!
 
-/data/planning.json /404.html 404!
-/modele-page-ville-a-dupliquer.html /404.html 404!
+# Toute ancienne URL .html vers sa forme propre
+/:page.html /:page 301!
+
+/data/planning.json /404 404!
+/modele-page-ville-a-dupliquer /404 404!
+/modele-page-ville-a-dupliquer.html /404 404!
