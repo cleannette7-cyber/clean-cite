@@ -24,7 +24,7 @@ test('toutes les pages admin ont deux adresses autorisées', () => {
 });
 
 test('les vérifications serveur restent présentes et utilisent la liste commune', () => {
-  for (const name of ['prospecting-api', 'admin-send-devis', 'gmail-mail-ai', 'gmail-oauth', 'admin-invoices', 'tiktok-media', 'tiktok-agent']) {
+  for (const name of ['prospecting-api', 'admin-send-devis', 'admin-quotes', 'gmail-mail-ai', 'gmail-oauth', 'admin-invoices', 'tiktok-media', 'tiktok-agent']) {
     const source = read(`netlify/functions/${name}.mjs`);
     assert.match(source, /getUser\(\)/);
     assert.match(source, /isAdminEmail\(/);

@@ -1,6 +1,7 @@
 import { isAdminEmail } from './_admin-access.mjs';
 import { getStore } from "@netlify/blobs";
 import { getUser } from "@netlify/identity";
+import { updateQuoteStatus } from './_admin-quotes.mjs';
 
 const COMPANY = {
   name: "Clean-Cité",
@@ -192,6 +193,15 @@ export default async function handler(req) {
       p.createdBy = String(authorization.user.email || "").trim().toLowerCase();
       const wr = await store.setJSON(`invoices/${p.invoiceNumber}`, p, { onlyIfNew: true });
       if (!wr.modified) throw new Error("Numéro de facture déjà utilisé.");
+      if (p.sourceQuoteNumber) {
+        try {
+          await updateQuoteStatus(p.sourceQuoteNumber, 'invoiced', {
+            actor: String(authorization.user.email || '').trim().toLowerCase(),
+          });
+        } catch (e) {
+          console.error('quote-invoiced-sync', p.sourceQuoteNumber, e);
+        }
+      }
       return json(200, { invoice: p });
     }
 
