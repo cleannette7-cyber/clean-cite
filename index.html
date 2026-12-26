@@ -875,13 +875,16 @@ section[id]{scroll-margin-top:90px}
 footer .nav-logo span{color:#d7e3ee}
 #realisations,.realisations-section{min-height:420px}
 .realisation img,.realisations-section img{aspect-ratio:4/3;object-fit:cover}
+.proof-body h3::first-letter{text-transform:uppercase}
+.proof-grid{min-height:380px}
 </style>
+<link rel="preload" href="/data/interventions.json" as="fetch" crossorigin>
 </head>
 <body class="clean-cite-home">
 
 <!-- NAV -->
-<nav class="cc-v3-nav" aria-label="Navigation principale"><a class="cc-v3-brand" href="/"><img src="/images/logo-clean-cite.png?v=5" width="48" height="48" alt="">Clean-Cité</a><details class="cc-v3-menu" open><summary>Menu</summary><div class="cc-v3-links"><details class="cc-v3-services"><summary>Prestations</summary><div><a href="/nettoyage-bureaux">Bureaux et locaux</a><a href="/nettoyage-parties-communes">Copropriétés</a><a href="/sortie-de-poubelles">Sortie de poubelles</a><a href="/nettoyage-chantier-en-cours">Chantier en cours</a><a href="/nettoyage-fin-de-chantier">Fin de chantier</a><a href="/nettoyage-airbnb">Airbnb et conciergeries</a><a href="/remise-en-etat">Remise en état</a><a href="/nettoyage-vitrines">Vitres et vitrines</a><a href="/nettoyage-parkings-garages">Parkings et garages</a><a href="/nettoyage-tapis-canapes">Tapis et canapés</a><a href="/nettoyage-terrasses">Terrasses</a><a href="/index.html#abonnement">Abonnements syndic</a></div></details><a href="/index.html#zones">Zones</a><a href="/avant-apres">Réalisations</a><a href="/espace-client">Espace client</a><a class="cc-v3-cta" href="/index.html#contact">Demander un devis</a></div></details></nav><div class="cc-v3-legacy" hidden><nav aria-label="Navigation principale">
-  <a href="index.html" class="nav-brand">
+<nav class="cc-v3-nav" aria-label="Navigation principale"><a class="cc-v3-brand" href="/"><img src="/images/logo-clean-cite.png?v=5" width="48" height="48" alt="">Clean-Cité</a><details class="cc-v3-menu" open><summary>Menu</summary><div class="cc-v3-links"><details class="cc-v3-services"><summary>Prestations</summary><div><a href="/nettoyage-bureaux">Bureaux et locaux</a><a href="/nettoyage-parties-communes">Copropriétés</a><a href="/sortie-de-poubelles">Sortie de poubelles</a><a href="/nettoyage-chantier-en-cours">Chantier en cours</a><a href="/nettoyage-fin-de-chantier">Fin de chantier</a><a href="/nettoyage-airbnb">Airbnb et conciergeries</a><a href="/remise-en-etat">Remise en état</a><a href="/nettoyage-vitrines">Vitres et vitrines</a><a href="/nettoyage-parkings-garages">Parkings et garages</a><a href="/nettoyage-tapis-canapes">Tapis et canapés</a><a href="/nettoyage-terrasses">Terrasses</a><a href="/#abonnement">Abonnements syndic</a></div></details><a href="/#zones">Zones</a><a href="/avant-apres">Réalisations</a><a href="/espace-client">Espace client</a><a class="cc-v3-cta" href="/#contact">Demander un devis</a></div></details></nav><div class="cc-v3-legacy" hidden><nav aria-label="Navigation principale">
+  <a href="/index" class="nav-brand">
     <img src="images/logo-clean-cite.png?v=5" class="nav-city-logo" alt="Logo Clean-Cité" width="54" height="54" decoding="async">
     <div class="nav-logo">CLEAN-<span>CITÉ</span></div>
   </a>
@@ -894,25 +897,25 @@ footer .nav-logo span{color:#d7e3ee}
       <div class="dd-menu" id="dd-menu">
         <div class="dd-col">
           <div class="dd-group">🧹 Nettoyage</div>
-          <a href="nettoyage-chantier-en-cours.html" onclick="closeDd();closeMobile()">Chantier en cours</a>
-          <a href="nettoyage-fin-de-chantier.html" onclick="closeDd();closeMobile()">Fin de chantier</a>
-          <a href="nettoyage-bureaux.html" onclick="closeDd();closeMobile()">Nettoyage de bureaux</a>
-<a href="nettoyage-airbnb.html" onclick="closeDd();closeMobile()">Airbnb &amp; location courte durée</a>
-          <a href="remise-en-etat.html" onclick="closeDd();closeMobile()">Remise en état</a>
-          <a href="nettoyage-parties-communes.html" onclick="closeDd();closeMobile()">Parties communes</a>
-          <a href="sortie-de-poubelles.html" onclick="closeDd();closeMobile()">Sortie de poubelles</a>
-          <a href="nettoyage-tapis-canapes.html" onclick="closeDd();closeMobile()">Tapis & canapés</a>
-          <a href="nettoyage-terrasses.html" onclick="closeDd();closeMobile()">Terrasse</a>
-          <a href="nettoyage-parkings-garages.html" onclick="closeDd();closeMobile()">Parkings &amp; garages</a>
-          <a href="nettoyage-vitrines.html" onclick="closeDd();closeMobile()">Vitrines</a>
+          <a href="/nettoyage-chantier-en-cours" onclick="closeDd();closeMobile()">Chantier en cours</a>
+          <a href="/nettoyage-fin-de-chantier" onclick="closeDd();closeMobile()">Fin de chantier</a>
+          <a href="/nettoyage-bureaux" onclick="closeDd();closeMobile()">Nettoyage de bureaux</a>
+<a href="/nettoyage-airbnb" onclick="closeDd();closeMobile()">Airbnb &amp; location courte durée</a>
+          <a href="/remise-en-etat" onclick="closeDd();closeMobile()">Remise en état</a>
+          <a href="/nettoyage-parties-communes" onclick="closeDd();closeMobile()">Parties communes</a>
+          <a href="/sortie-de-poubelles" onclick="closeDd();closeMobile()">Sortie de poubelles</a>
+          <a href="/nettoyage-tapis-canapes" onclick="closeDd();closeMobile()">Tapis & canapés</a>
+          <a href="/nettoyage-terrasses" onclick="closeDd();closeMobile()">Terrasse</a>
+          <a href="/nettoyage-parkings-garages" onclick="closeDd();closeMobile()">Parkings &amp; garages</a>
+          <a href="/nettoyage-vitrines" onclick="closeDd();closeMobile()">Vitrines</a>
         </div>
         <div class="dd-col">
           <div class="dd-group">🏗️ Gestion</div>
           <a href="#" onclick="return svcClick('cles')">Gestion des clés</a>
           <div class="dd-group" style="margin-top:12px;">📋 Offres</div>
           <a href="#abonnement" onclick="closeDd()">Abonnements syndic</a>
-          <a href="avant-apres.html" onclick="closeDd()">Avant / Après</a>
-          <a href="planning.html" onclick="closeDd();closeMobile()">Gestion de planning</a>
+          <a href="/avant-apres" onclick="closeDd()">Avant / Après</a>
+          <a href="/planning" onclick="closeDd();closeMobile()">Gestion de planning</a>
           <a href="#" class="dd-devis" onclick="closeDd();openDevis();return false;">Pré-devis</a>
         </div>
       </div>
@@ -920,8 +923,8 @@ footer .nav-logo span{color:#d7e3ee}
     <a href="/espace-client" class="btn-nav">Espace client</a>
     <a href="#why" onclick="closeMobile()">Pourquoi nous</a>
     <a href="#abonnement" onclick="closeMobile()">Abonnements</a>
-    <a href="avant-apres.html" onclick="closeMobile()">Avant / Après</a>
-    <a href="planning.html" onclick="closeMobile()">Planning</a>
+    <a href="/avant-apres" onclick="closeMobile()">Avant / Après</a>
+    <a href="/planning" onclick="closeMobile()">Planning</a>
     <a href="#zones" onclick="closeMobile()">Zones</a>
     <a href="#contact" onclick="closeMobile()">Contact</a>
     <a href="#" class="nav-cta" onclick="openDevis();return false;">Pré-devis</a>
@@ -992,7 +995,7 @@ footer .nav-logo span{color:#d7e3ee}
       <span class="section-label">Résultats visibles</span>
       <h2 class="section-title">AVANT / APRÈS ET PREUVES DE TRAVAIL</h2>
     </div>
-    <a href="avant-apres.html" class="btn-primary" style="white-space:nowrap;">Voir les réalisations</a>
+    <a href="/avant-apres" class="btn-primary" style="white-space:nowrap;">Voir les réalisations</a>
   </div>
   <!-- Cette galerie est alimentée automatiquement par Admin > Avant / Après. -->
   <div class="proof-grid" id="homeProofGrid" aria-live="polite">
@@ -1012,14 +1015,14 @@ footer .nav-logo span{color:#d7e3ee}
     <div><h3 class="cat-title">Nettoyage professionnel à Bobigny</h3><p class="cat-desc">Interventions sur chantiers, bureaux, locaux, vitrines, terrasses et parties communes en Seine-Saint-Denis et Île-de-France.</p></div>
   </div>
   <div class="services-grid">
-    <a class="service-card fade-in" href="nettoyage-chantier-en-cours.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-chantier-en-cours" style="text-decoration:none;display:block;">
       <div class="svc-icon">🏗️</div>
       <h3>Nettoyage de chantier en cours à Bobigny</h3>
       <p>Nettoyage pendant travaux : déblaiement, dépoussiérage, évacuation des déchets et maintien d’un chantier propre et sécurisé.</p>
       <div class="price-badge">28 € HT / heure</div>
       <span class="svc-hint">🔍 Voir le détail</span>
     </a>
-    <a class="service-card fade-in" href="nettoyage-fin-de-chantier.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-fin-de-chantier" style="text-decoration:none;display:block;">
       <div class="svc-icon">✅</div>
       <h3>Nettoyage de fin de chantier après travaux</h3>
       <p>Remise en état complète après travaux : sols, vitres, poussières de chantier, surfaces et évacuation des déchets.</p>
@@ -1031,7 +1034,7 @@ footer .nav-logo span{color:#d7e3ee}
       </div>
       <span class="svc-hint">🔍 Voir le détail</span>
     </a>
-    <a class="service-card fade-in" href="nettoyage-bureaux.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-bureaux" style="text-decoration:none;display:block;">
       <div class="svc-icon">🏢</div>
       <h3>Nettoyage de bureaux et locaux professionnels</h3>
       <p>Entretien régulier de bureaux, commerces et locaux professionnels à Bobigny, Seine-Saint-Denis et Île-de-France.</p>
@@ -1043,7 +1046,7 @@ footer .nav-logo span{color:#d7e3ee}
       </div>
       <span class="svc-hint">🔍 Voir le détail</span>
     </a>
-    <a class="service-card fade-in" href="nettoyage-airbnb.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-airbnb" style="text-decoration:none;display:block;">
       <div class="svc-icon">🧳</div>
       <h3>Ménage Airbnb & location courte durée</h3>
       <p>Nettoyage courant entre deux voyageurs pour studios, appartements et meublés touristiques à Paris, Bobigny et en Île-de-France.</p>
@@ -1056,7 +1059,7 @@ footer .nav-logo span{color:#d7e3ee}
       </div>
       <span class="svc-hint">🔍 Voir le détail</span>
     </a>
-    <a class="service-card fade-in" href="remise-en-etat.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/remise-en-etat" style="text-decoration:none;display:block;">
       <div class="svc-icon">🧽</div>
       <h3>Remise en état de locaux</h3>
       <p>Après travaux, déménagement ou fort encrassement : nettoyage approfondi des sols, surfaces, sanitaires et finitions.</p>
@@ -1067,7 +1070,7 @@ footer .nav-logo span{color:#d7e3ee}
       </div>
       <span class="svc-hint">🔍 Voir le détail</span>
     </a>
-    <a class="service-card fade-in" href="nettoyage-parties-communes.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-parties-communes" style="text-decoration:none;display:block;">
       <div class="svc-icon">🏘️</div>
       <h3>Nettoyage de parties communes</h3>
       <p>Halls, cages d’escalier, ascenseurs, couloirs et locaux poubelles pour syndics, bailleurs et copropriétés.</p>
@@ -1077,7 +1080,7 @@ footer .nav-logo span{color:#d7e3ee}
       </div>
       <span class="svc-hint">🔍 Voir le détail</span>
     </a>
-    <a class="service-card fade-in" href="sortie-de-poubelles.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/sortie-de-poubelles" style="text-decoration:none;display:block;">
       <div class="svc-icon">🗑️</div>
       <h3>Sortie et rentrée de poubelles pour immeubles</h3>
       <p>Service de sortie de bacs pour syndics, résidences et copropriétés selon les jours de collecte.</p>
@@ -1089,7 +1092,7 @@ footer .nav-logo span{color:#d7e3ee}
       </div>
       <span class="svc-hint">🔍 Voir le détail</span>
     </a>
-    <a class="service-card fade-in" href="nettoyage-tapis-canapes.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-tapis-canapes" style="text-decoration:none;display:block;">
       <div class="svc-icon">🧹</div>
       <h3>Nettoyage de canapé, tapis et matelas dans le 93</h3>
       <p>Nettoyage textile en profondeur avec équipement professionnel pour tapis, canapés, fauteuils et matelas.</p>
@@ -1103,7 +1106,7 @@ footer .nav-logo span{color:#d7e3ee}
       </div>
       <span class="svc-hint">🔍 Voir le détail</span>
     </a>
-    <a class="service-card fade-in" href="nettoyage-terrasses.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-terrasses" style="text-decoration:none;display:block;">
       <div class="svc-icon">🌿</div>
       <h3>Nettoyage de terrasse en Seine-Saint-Denis (93)</h3>
       <p>Démoussage, nettoyage haute pression et entretien des terrasses, cours, balcons et espaces extérieurs.</p>
@@ -1115,14 +1118,14 @@ footer .nav-logo span{color:#d7e3ee}
       <span class="svc-hint">🔍 Voir le détail</span>
     </a>
 
-    <a class="service-card fade-in" href="nettoyage-parkings-garages.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-parkings-garages" style="text-decoration:none;display:block;">
       <div class="svc-icon">🚗</div>
       <h3>Nettoyage de parkings et garages</h3>
       <p>Parkings couverts, sous-sols et garages : nettoyage des sols et remise en propreté des espaces de stationnement, sur devis personnalisé.</p>
       <div class="price-list"><div class="price-row"><span class="price-label">🧹 Ponctuel ou régulier</span><span class="price-amount">Sur devis</span></div></div>
       <span class="svc-hint">🔍 Voir le détail</span>
     </a>
-    <a class="service-card fade-in" href="nettoyage-vitrines.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-vitrines" style="text-decoration:none;display:block;">
       <div class="svc-icon">🪟</div>
       <h3>Nettoyage de vitrines et vitres</h3>
       <p>Nettoyage intérieur et extérieur des vitrines, vitres et surfaces vitrées pour commerces, bureaux et locaux professionnels.</p>
@@ -1229,70 +1232,70 @@ footer .nav-logo span{color:#d7e3ee}
   </p>
 
   <div class="services-grid">
-    <a class="service-card fade-in" href="nettoyage-bobigny.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-bobigny" style="text-decoration:none;display:block;">
       <div class="svc-icon">📍</div>
       <h3>Entreprise de nettoyage à Bobigny</h3>
       <p>Entreprise de nettoyage à Bobigny pour bureaux, chantiers, vitres, immeubles et locaux professionnels.</p>
       <span class="svc-hint">Voir la page</span>
     </a>
 
-    <a class="service-card fade-in" href="nettoyage-drancy.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-drancy" style="text-decoration:none;display:block;">
       <div class="svc-icon">📍</div>
       <h3>Nettoyage à Drancy</h3>
       <p>Prestations de nettoyage professionnel à Drancy pour entreprises, commerces, bureaux et chantiers.</p>
       <span class="svc-hint">Voir la page</span>
     </a>
 
-    <a class="service-card fade-in" href="nettoyage-pantin.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-pantin" style="text-decoration:none;display:block;">
       <div class="svc-icon">📍</div>
       <h3>Entreprise de nettoyage à Pantin</h3>
       <p>Nettoyage de bureaux, vitrines, chantiers et locaux professionnels à Pantin et alentours.</p>
       <span class="svc-hint">Voir la page</span>
     </a>
 
-    <a class="service-card fade-in" href="nettoyage-aubervilliers.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-aubervilliers" style="text-decoration:none;display:block;">
       <div class="svc-icon">📍</div>
       <h3>Nettoyage à Aubervilliers</h3>
       <p>Clean-Cité intervient à Aubervilliers pour les entreprises, commerces, syndics et copropriétés.</p>
       <span class="svc-hint">Voir la page</span>
     </a>
 
-    <a class="service-card fade-in" href="nettoyage-saint-denis.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-saint-denis" style="text-decoration:none;display:block;">
       <div class="svc-icon">📍</div>
       <h3>Nettoyage à Saint-Denis</h3>
       <p>Service de nettoyage professionnel à Saint-Denis pour bureaux, immeubles, commerces et chantiers.</p>
       <span class="svc-hint">Voir la page</span>
     </a>
 
-    <a class="service-card fade-in" href="nettoyage-paris.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-paris" style="text-decoration:none;display:block;">
       <div class="svc-icon">📍</div>
       <h3>Entreprise de nettoyage à Paris</h3>
       <p>Interventions de nettoyage à Paris pour locaux professionnels, vitrines, bureaux et fins de chantier.</p>
       <span class="svc-hint">Voir la page</span>
     </a>
 
-    <a class="service-card fade-in" href="nettoyage-montreuil.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-montreuil" style="text-decoration:none;display:block;">
       <div class="svc-icon">📍</div>
       <h3>Nettoyage à Montreuil</h3>
       <p>Prestations de nettoyage professionnel à Montreuil pour bureaux, commerces, copropriétés et fins de chantier.</p>
       <span class="svc-hint">Voir la page</span>
     </a>
 
-    <a class="service-card fade-in" href="nettoyage-bondy.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-bondy" style="text-decoration:none;display:block;">
       <div class="svc-icon">📍</div>
       <h3>Nettoyage à Bondy</h3>
       <p>Interventions à Bondy pour entreprises, immeubles, vitrines et locaux professionnels.</p>
       <span class="svc-hint">Voir la page</span>
     </a>
 
-    <a class="service-card fade-in" href="nettoyage-noisy-le-sec.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-noisy-le-sec" style="text-decoration:none;display:block;">
       <div class="svc-icon">📍</div>
       <h3>Nettoyage à Noisy-le-Sec</h3>
       <p>Nettoyage de bureaux, parties communes, vitrines et chantiers à Noisy-le-Sec.</p>
       <span class="svc-hint">Voir la page</span>
     </a>
 
-    <a class="service-card fade-in" href="nettoyage-ile-de-france.html" style="text-decoration:none;display:block;">
+    <a class="service-card fade-in" href="/nettoyage-ile-de-france" style="text-decoration:none;display:block;">
   <div class="svc-icon">📍</div>
   <h3>Nettoyage en Île-de-France</h3>
   <p>Clean-Cité intervient dans toute l’Île-de-France pour le nettoyage de bureaux, chantiers, vitrines, immeubles, terrasses et locaux professionnels.</p>
@@ -1306,7 +1309,7 @@ footer .nav-logo span{color:#d7e3ee}
   </div>
 </section>
   <!-- CONTACT -->
-<section class="seo-links-section" id="recherches-locales"><div class="seo-wrap"><span class="seo-kicker">Interventions recherchées</span><h2 class="seo-title">Nettoyage à Bobigny, Pantin, Paris et en Seine-Saint-Denis</h2><p class="seo-copy">Accédez directement aux prestations et zones les plus demandées pour préparer un devis Clean-Cité.</p><div class="seo-link-grid"><a class="seo-link-card" href="nettoyage-bobigny.html"><strong>Entreprise de nettoyage à Bobigny</strong><span>Bureaux, chantiers, copropriétés et vitres.</span></a><a class="seo-link-card" href="nettoyage-pantin.html"><strong>Entreprise de nettoyage à Pantin</strong><span>Bureaux, commerces et fin de chantier.</span></a><a class="seo-link-card" href="nettoyage-paris.html"><strong>Entreprise de nettoyage à Paris</strong><span>Bureaux, chantier, remise en état et vitrerie.</span></a><a class="seo-link-card" href="nettoyage-terrasses.html"><strong>Nettoyage terrasse 93</strong><span>Haute pression, démoussage, balcons et cours.</span></a><a class="seo-link-card" href="nettoyage-parkings-garages.html"><strong>Nettoyage parking &amp; garage 93</strong><span>Nettoyage de sous-sols et surfaces de stationnement sur devis.</span></a><a class="seo-link-card" href="nettoyage-tapis-canapes.html"><strong>Nettoyage canapé 93</strong><span>Canapés, fauteuils, tapis et matelas.</span></a></div></div></section><section class="seo-faq-section" id="faq"><div class="seo-wrap"><span class="seo-kicker">FAQ</span><h2 class="seo-title">Questions fréquentes sur le nettoyage professionnel</h2><p class="seo-copy">Des réponses rapides pour préparer votre demande de devis auprès de Clean-Cité.</p><div class="seo-faq-list"><details><summary>Quel est le prix d’un nettoyage de bureaux à Bobigny ?</summary><p>Clean-Cité affiche une base indicative dès 1,50 € par m² pour une intervention ponctuelle et dès 1 € par m² et par passage pour un entretien régulier. Le minimum d’intervention ponctuelle est de 150 €.</p></details><details><summary>Quel est le tarif d’un nettoyage de fin de chantier ?</summary><p>Les bases indicatives sont de 4,50 € par m² pour un chantier léger, 6 € par m² en standard et 9 € par m² pour un chantier très sale, sous réserve d’un devis selon l’accès et l’état réel.</p></details><details><summary>Proposez-vous la sortie et la rentrée des poubelles ?</summary><p>Oui. Les forfaits mensuels commencent à 79 € pour jusqu’à 4 bacs et 1 passage par semaine, puis 159 € et 249 € selon le nombre de bacs et la fréquence.</p></details><details><summary>Quel est le prix d’un ménage Airbnb ?</summary><p>Le pré-devis Airbnb part d’une base liée à la surface puis tient compte du nombre de niveaux, chambres, salles d’eau/douches, WC, cuisines et salons/séjours. Les petites surfaces démarrent à 55 € par rotation et les grands logements sont ajustés selon leur configuration réelle.</p></details><details><summary>Où intervient Clean-Cité ?</summary><p>Clean-Cité est basée à Bobigny et intervient en Seine-Saint-Denis, à Paris et plus largement en Île-de-France selon la prestation.</p></details></div></div></section>
+<section class="seo-links-section" id="recherches-locales"><div class="seo-wrap"><span class="seo-kicker">Interventions recherchées</span><h2 class="seo-title">Nettoyage à Bobigny, Pantin, Paris et en Seine-Saint-Denis</h2><p class="seo-copy">Accédez directement aux prestations et zones les plus demandées pour préparer un devis Clean-Cité.</p><div class="seo-link-grid"><a class="seo-link-card" href="/nettoyage-bobigny"><strong>Entreprise de nettoyage à Bobigny</strong><span>Bureaux, chantiers, copropriétés et vitres.</span></a><a class="seo-link-card" href="/nettoyage-pantin"><strong>Entreprise de nettoyage à Pantin</strong><span>Bureaux, commerces et fin de chantier.</span></a><a class="seo-link-card" href="/nettoyage-paris"><strong>Entreprise de nettoyage à Paris</strong><span>Bureaux, chantier, remise en état et vitrerie.</span></a><a class="seo-link-card" href="/nettoyage-terrasses"><strong>Nettoyage terrasse 93</strong><span>Haute pression, démoussage, balcons et cours.</span></a><a class="seo-link-card" href="/nettoyage-parkings-garages"><strong>Nettoyage parking &amp; garage 93</strong><span>Nettoyage de sous-sols et surfaces de stationnement sur devis.</span></a><a class="seo-link-card" href="/nettoyage-tapis-canapes"><strong>Nettoyage canapé 93</strong><span>Canapés, fauteuils, tapis et matelas.</span></a></div></div></section><section class="seo-faq-section" id="faq"><div class="seo-wrap"><span class="seo-kicker">FAQ</span><h2 class="seo-title">Questions fréquentes sur le nettoyage professionnel</h2><p class="seo-copy">Des réponses rapides pour préparer votre demande de devis auprès de Clean-Cité.</p><div class="seo-faq-list"><details><summary>Quel est le prix d’un nettoyage de bureaux à Bobigny ?</summary><p>Clean-Cité affiche une base indicative dès 1,50 € par m² pour une intervention ponctuelle et dès 1 € par m² et par passage pour un entretien régulier. Le minimum d’intervention ponctuelle est de 150 €.</p></details><details><summary>Quel est le tarif d’un nettoyage de fin de chantier ?</summary><p>Les bases indicatives sont de 4,50 € par m² pour un chantier léger, 6 € par m² en standard et 9 € par m² pour un chantier très sale, sous réserve d’un devis selon l’accès et l’état réel.</p></details><details><summary>Proposez-vous la sortie et la rentrée des poubelles ?</summary><p>Oui. Les forfaits mensuels commencent à 79 € pour jusqu’à 4 bacs et 1 passage par semaine, puis 159 € et 249 € selon le nombre de bacs et la fréquence.</p></details><details><summary>Quel est le prix d’un ménage Airbnb ?</summary><p>Le pré-devis Airbnb part d’une base liée à la surface puis tient compte du nombre de niveaux, chambres, salles d’eau/douches, WC, cuisines et salons/séjours. Les petites surfaces démarrent à 55 € par rotation et les grands logements sont ajustés selon leur configuration réelle.</p></details><details><summary>Où intervient Clean-Cité ?</summary><p>Clean-Cité est basée à Bobigny et intervient en Seine-Saint-Denis, à Paris et plus largement en Île-de-France selon la prestation.</p></details></div></div></section>
 <section class="contact" id="contact">
   <div>
     <span class="section-label">Demande de devis nettoyage</span>
@@ -1360,7 +1363,7 @@ footer .nav-logo span{color:#d7e3ee}
 <!-- FOOTER -->
 <footer>
   <div class="nav-logo">CLEAN-<span>CITÉ</span></div>
-<p>© 2026 Clean-Cité · Entreprise de nettoyage à Bobigny 93 · Traore Fousseyni · 149 rue de Paris, 93000 Bobigny</p>  <p>nettoyage-pro@clean-cite.org · 07 66 53 61 54 · Nettoyage professionnel en Île-de-France · <a href="/confidentialite" style="color:inherit">Confidentialité</a> · <a href="/conditions-utilisation" style="color:inherit">Conditions d’utilisation</a></p>
+<p>© 2026 Clean-Cité · Entreprise de nettoyage à Bobigny 93 · Traore Fousseyni · 149 rue de Paris, 93000 Bobigny</p>  <p>nettoyage-pro@clean-cite.org · 07 66 53 61 54 · Nettoyage professionnel en Île-de-France</p>
 <p class="cc-legal-links"><a href="/mentions-legales">Mentions légales</a> · <a href="/conditions-utilisation">Conditions d’utilisation</a> · <a href="/confidentialite">Confidentialité</a></p></footer>
 
 <!-- OVERLAY -->
@@ -1987,17 +1990,17 @@ Message : ${message}`;
 
   function serviceLink(type){
     const t = String(type || '').toLowerCase();
-    if(t.includes('fin de chantier')) return 'nettoyage-fin-de-chantier.html';
-    if(t.includes('chantier')) return 'nettoyage-chantier-en-cours.html';
-    if(t.includes('remise')) return 'remise-en-etat.html';
-    if(t.includes('bureau') || t.includes('locaux')) return 'nettoyage-bureaux.html';
-    if(t.includes('parties communes')) return 'nettoyage-parties-communes.html';
-    if(t.includes('airbnb') || t.includes('location courte')) return 'nettoyage-airbnb.html';
-    if(t.includes('poubelle')) return 'sortie-de-poubelles.html';
-    if(t.includes('vitr')) return 'nettoyage-vitrines.html';
-    if(t.includes('tapis') || t.includes('canap')) return 'nettoyage-tapis-canapes.html';
-    if(t.includes('terrasse') || t.includes('extérieur')) return 'nettoyage-terrasses.html';
-    return 'avant-apres.html';
+    if(t.includes('fin de chantier')) return '/nettoyage-fin-de-chantier';
+    if(t.includes('chantier')) return '/nettoyage-chantier-en-cours';
+    if(t.includes('remise')) return '/remise-en-etat';
+    if(t.includes('bureau') || t.includes('locaux')) return '/nettoyage-bureaux';
+    if(t.includes('parties communes')) return '/nettoyage-parties-communes';
+    if(t.includes('airbnb') || t.includes('location courte')) return '/nettoyage-airbnb';
+    if(t.includes('poubelle')) return '/sortie-de-poubelles';
+    if(t.includes('vitr')) return '/nettoyage-vitrines';
+    if(t.includes('tapis') || t.includes('canap')) return '/nettoyage-tapis-canapes';
+    if(t.includes('terrasse') || t.includes('extérieur')) return '/nettoyage-terrasses';
+    return '/avant-apres';
   }
 
   function dateScore(item, index){
@@ -2061,7 +2064,7 @@ Message : ${message}`;
       }
     }catch(error){
       console.error('Clean-Cité — chargement Avant/Après:', error);
-      grid.innerHTML = '<div class="proof-empty">Les réalisations sont momentanément indisponibles. <a href="avant-apres.html" style="color:var(--orange);font-weight:900;">Voir la galerie complète →</a></div>';
+      grid.innerHTML = '<div class="proof-empty">Les réalisations sont momentanément indisponibles. <a href="/avant-apres" style="color:var(--orange);font-weight:900;">Voir la galerie complète →</a></div>';
     }
   }
 
