@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "destination": "/conditions-utilisation",
+      "permanent": true,
+      "source": "/conditions"
+    },
+    {
+      "destination": "/conditions-utilisation",
+      "permanent": true,
+      "source": "/conditions.html"
+    },
+    {
+      "destination": "/",
+      "permanent": true,
+      "source": "/index"
+    },
+    {
+      "destination": "/",
+      "permanent": true,
+      "source": "/index.html"
+    },
+    {
+      "source": "/sortie-poubelles",
+      "destination": "/sortie-de-poubelles",
+      "permanent": true
+    },
+    {
+      "source": "/nettoyage-parkings",
+      "destination": "/nettoyage-parkings-garages",
+      "permanent": true
+    }
+  ],
+  "trailingSlash": false
+}
