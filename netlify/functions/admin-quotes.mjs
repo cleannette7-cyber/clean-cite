@@ -10,6 +10,7 @@ import {
 } from './_admin-quotes.mjs';
 import { quoteSummary } from './_quote-data.mjs';
 import {
+  PROFESSIONAL_MAILBOX,
   markQuoteFollowupSent,
   quoteId,
   recordQuote,
@@ -57,11 +58,11 @@ async function syncFollowup(record, { reset = false } = {}) {
   if (!validEmail(record.client?.email)) return false;
   const id = followupId(record);
   if (record.status !== 'sent') {
-    await setQuoteFollowupState(id, 'stopped').catch(() => null);
+    await setQuoteFollowupState(id, 'stopped', PROFESSIONAL_MAILBOX).catch(() => null);
     return false;
   }
   if (record.followupPaused || record.clientRepliedAt) {
-    await setQuoteFollowupState(id, 'paused').catch(() => null);
+    await setQuoteFollowupState(id, 'paused', PROFESSIONAL_MAILBOX).catch(() => null);
     return false;
   }
   if (reset) {
@@ -73,10 +74,10 @@ async function syncFollowup(record, { reset = false } = {}) {
       subject: `Devis Clean-Cité ${record.quoteNumber} — ${record.client.name}`,
       sentAt: record.sentAt || new Date().toISOString(),
       validUntil: record.validUntil || '',
-    });
+    }, PROFESSIONAL_MAILBOX);
     return true;
   }
-  const existing = await setQuoteFollowupState(id, 'pending').catch(() => null);
+  const existing = await setQuoteFollowupState(id, 'pending', PROFESSIONAL_MAILBOX).catch(() => null);
   if (existing) return true;
   await recordQuote({
     id,
@@ -86,9 +87,9 @@ async function syncFollowup(record, { reset = false } = {}) {
     subject: `Devis Clean-Cité ${record.quoteNumber} — ${record.client.name}`,
     sentAt: record.sentAt || new Date().toISOString(),
       validUntil: record.validUntil || '',
-  });
+  }, PROFESSIONAL_MAILBOX);
   if ((Number(record.followupStage) || 0) > 0 && record.lastFollowupAt) {
-    await markQuoteFollowupSent(id, record.followupStage, record.lastFollowupAt).catch(() => null);
+    await markQuoteFollowupSent(id, record.followupStage, record.lastFollowupAt, '', PROFESSIONAL_MAILBOX).catch(() => null);
   }
   return true;
 }
@@ -242,7 +243,7 @@ export default async function handler(req) {
       });
       try {
         await syncFollowup({ ...quote, followupStage: stage, lastFollowupAt: now, followupPaused: stage >= 2 });
-        await markQuoteFollowupSent(followupId(quote), stage, now, sent.messageId || '');
+        await markQuoteFollowupSent(followupId(quote), stage, now, sent.messageId || '', PROFESSIONAL_MAILBOX);
       } catch (error) {
         console.error('manual-followup-tracking-sync', error);
       }

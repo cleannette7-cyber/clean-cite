@@ -1,6 +1,6 @@
 import { isAdminEmail } from './_admin-access.mjs';
 import { getUser } from "@netlify/identity";
-import { quoteId, recordQuote } from './_quote-followups.mjs';
+import { PROFESSIONAL_MAILBOX, quoteId, recordQuote } from './_quote-followups.mjs';
 import { saveQuoteRecord } from './_admin-quotes.mjs';
 import { normalizeQuote, validateQuotePayload } from './_quote-data.mjs';
 
@@ -100,7 +100,7 @@ export default async function handler(req) {
         id:quoteId('admin',`${p.quoteNumber}|${p.client.email}`),source:'admin',email:p.client.email,
         reference:`devis ${p.quoteNumber}`,subject:formatQuote(p).subject,
         sentAt,validUntil:p.validUntil,sentMessageId:result.messageId||''
-      });
+      }, PROFESSIONAL_MAILBOX);
     } catch(e) { console.error('quote-tracking-after-send',e); }
     return json(200, {
       sent: true,

@@ -12,7 +12,7 @@ import {
   toB64url,
   extractEmail,
   sendGmailMail,
-  resolveMailboxId, withMailbox,
+  activeMailbox, resolveMailboxId, withMailbox,
 } from './_gmail-common.mjs';
 import { quoteFromAnalysis, prequoteText, prequotePdf, newMessageText } from './_prequote.mjs';
 import { quoteId, quoteStatusList, recordQuote, runFollowups, setQuotePaused } from './_quote-followups.mjs';
@@ -414,7 +414,7 @@ export default async function handler(req) {
     if (action === 'auto_run') return json(200,{result:await autoProcessInternal()});
     if (action === 'quotes_list') return json(200,{quotes:await quoteStatusList()});
     if (action === 'quote_pause') return json(200,{quote:await setQuotePaused(String(body.id||''),!!body.paused)});
-    if (action === 'followups_run') return json(200,{result:await runFollowups()});
+    if (action === 'followups_run') return json(200,{result:await runFollowups(new Date(), [activeMailbox()])});
     return json(400,{error:'Action inconnue.'});
     });
   } catch(e) {
