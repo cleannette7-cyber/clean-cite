@@ -1,6 +1,10 @@
 import { isAdminEmail } from './_admin-access.mjs';
 import { getUser } from "@netlify/identity";
 import { quoteId, recordQuote } from './_quote-followups.mjs';
+import { saveQuoteRecord } from './_admin-quotes.mjs';
+import { normalizeQuote, validateQuotePayload } from './_quote-data.mjs';
+
+export { normalizeQuote as normalize };
 
 const COMPANY_EMAIL = process.env.CLEAN_CITE_EMAIL || "nettoyage-pro@clean-cite.org";
 const COMPANY_PHONE = "07 66 53 61 54";
@@ -14,35 +18,7 @@ function json(statusCode, body) {
 function escapeHtml(v){return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");}
 function euro(n){return new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(Number(n)||0);}
 function frDate(v){if(!v)return "";const d=new Date(`${v}T12:00:00`);return Number.isNaN(d.getTime())?String(v):d.toLocaleDateString("fr-FR");}
-function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||"").trim());}
 function cleanText(v,max=3000){return String(v||"").trim().slice(0,max);}
-
-function validate(payload){
-  if(!payload || typeof payload!=="object") return "Données de devis invalides.";
-  if(!cleanText(payload.quoteNumber,80)) return "Numéro de devis manquant.";
-  if(!payload.client || !cleanText(payload.client.name,200)) return "Nom du client manquant.";
-  if(!validEmail(payload.client.email)) return "E-mail client invalide.";
-  if(!Array.isArray(payload.lines) || !payload.lines.length || payload.lines.length>25) return "Le devis doit contenir entre 1 et 25 lignes.";
-  for(const l of payload.lines){if(!cleanText(l.description,500) || !(Number(l.quantity)>0) || Number(l.unitPrice)<0) return "Une ligne du devis est invalide.";}
-  return "";
-}
-
-export function normalize(payload){
-  const lines=payload.lines.slice(0,25).map(l=>({description:cleanText(l.description,500),quantity:Number(l.quantity)||0,unit:cleanText(l.unit,60),unitPrice:Number(l.unitPrice)||0,total:(Number(l.quantity)||0)*(Number(l.unitPrice)||0),calculationDetail:cleanText(l.calculationDetail,6000)}));
-  const subtotal=lines.reduce((s,l)=>s+l.total,0);
-  const discPct=Math.min(100,Math.max(0,Number(payload.totals?.discPct)||0));
-  const discount=subtotal*discPct/100;
-  const ht=subtotal-discount;
-  const vatRate=Math.min(100,Math.max(0,Number(payload.totals?.vatRate)||0));
-  const vat=ht*vatRate/100;
-  const ttc=ht+vat;
-  const depPct=Math.min(100,Math.max(0,Number(payload.totals?.depPct)||0));
-  return {
-    quoteNumber:cleanText(payload.quoteNumber,80),quoteDate:cleanText(payload.quoteDate,20),validUntil:cleanText(payload.validUntil,20),
-    client:{name:cleanText(payload.client.name,200),email:cleanText(payload.client.email,254),phone:cleanText(payload.client.phone,80),city:cleanText(payload.client.city,160),address:cleanText(payload.client.address,300)},
-    lines,totals:{subtotal,discPct,discount,ht,vatRate,vat,ttc,depPct,deposit:ttc*depPct/100},notes:cleanText(payload.notes,5000),paymentTerms:cleanText(payload.paymentTerms,5000)
-  };
-}
 
 export function formatQuote(p){
   const rows=p.lines.map(l=>{const detail=cleanText(l.calculationDetail,6000),border=detail?'':'border-bottom:1px solid #e5e7eb;';return `<tr><td style="padding:10px;${border}">${escapeHtml(l.description)}</td><td style="padding:10px;${border}text-align:right">${escapeHtml(l.quantity)}</td><td style="padding:10px;${border}">${escapeHtml(l.unit)}</td><td style="padding:10px;${border}text-align:right">${euro(l.unitPrice)}</td><td style="padding:10px;${border}text-align:right;font-weight:700">${euro(l.total)}</td></tr>${detail?`<tr><td colspan="5" style="padding:0 10px 12px;border-bottom:1px solid #e5e7eb"><div style="padding:10px 12px;border:1px solid #d5dce6;border-radius:7px;background:#f4f6f8;color:#344054;font-size:12px;line-height:1.5"><strong style="display:block;margin-bottom:5px;color:#172033">Détail du calcul :</strong><div style="white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(detail).replace(/\n/g,"<br>")}</div></div></td></tr>`:''}`}).join("");
@@ -84,32 +60,54 @@ export default async function handler(req) {
       return json(400, { error: "Données du devis invalides." });
     }
 
-    const problem = validate(raw);
+    const problem = validateQuotePayload(raw, { requireEmail: true });
     if (problem) return json(400, { error: problem });
-    const p = normalize(raw);
+    const p = normalizeQuote(raw);
 
+    const actor = String(authorization.user.email || '').trim().toLowerCase();
     if (!process.env.BREVO_API_KEY) {
+      let centralized = false;
+      try {
+        await saveQuoteRecord(p, { status:'draft', actor, followupPaused:true });
+        centralized = true;
+      } catch(e) { console.error('quote-central-save-before-manual-send',e); }
       return json(200, {
         sent: false,
         fallback: true,
+        centralized,
         message: "Brevo n'est pas configuré.",
         mailto: mailto(p),
       });
     }
 
     const result = await sendBrevo(p);
+    const sentAt = new Date().toISOString();
+    let centralized = false;
+    let centralQuote = null;
+    try {
+      centralQuote = await saveQuoteRecord(p, {
+        status:'sent',
+        markSent:true,
+        channel:'email',
+        actor,
+        now:sentAt,
+      });
+      centralized = true;
+    } catch(e) { console.error('quote-central-save-after-send',e); }
     let followupTracked = false;
     try {
       followupTracked = await recordQuote({
         id:quoteId('admin',`${p.quoteNumber}|${p.client.email}`),source:'admin',email:p.client.email,
         reference:`devis ${p.quoteNumber}`,subject:formatQuote(p).subject,
-        sentAt:new Date().toISOString(),sentMessageId:result.messageId||''
+        sentAt,validUntil:p.validUntil,sentMessageId:result.messageId||''
       });
     } catch(e) { console.error('quote-tracking-after-send',e); }
     return json(200, {
       sent: true,
       message: `Devis ${p.quoteNumber} envoyé à ${p.client.email}.`,
       messageId: result.messageId || null,
+      centralized,
+      quote: centralQuote,
       followupTracked,
     });
   } catch (e) {

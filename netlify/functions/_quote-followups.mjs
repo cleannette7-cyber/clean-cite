@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { extractEmail, getConnection, getSettings, gmailFetch, headerMap, quoteStore, sendGmailMail } from './_gmail-common.mjs';
+import { markCentralQuoteFollowup, markCentralQuoteReplied } from './_admin-quotes.mjs';
 
 export const quoteId = (source, value) => `${source}-${createHash('sha256').update(String(value)).digest('hex').slice(0,32)}`;
 
@@ -9,12 +10,18 @@ export async function recordQuote(record) {
     id:record.id, source:record.source, email:extractEmail(record.email).toLowerCase(),
     reference:String(record.reference||'').slice(0,80),
     subject:String(record.subject||'').slice(0,300),
-    sentAt:record.sentAt || new Date().toISOString(),
+    sentAt:record.sentAt || new Date().toISOString(), validUntil:String(record.validUntil||'').slice(0,20),
     threadId:record.threadId || '', sentMessageId:record.sentMessageId || '',
     stage:0, status:'pending'
   };
   if (!clean.email || !clean.id || !clean.reference) throw new Error('Devis impossible à suivre.');
-  const result = await store.setJSON(`quotes/${clean.id}`,clean,{onlyIfNew:true});
+  const key = `quotes/${clean.id}`;
+  const current = await store.getWithMetadata(key, { type:'json', consistency:'strong' });
+  // Un renvoi du même devis relance le suivi à zéro au lieu de conserver
+  // l'ancien compteur de relances.
+  const result = current?.data
+    ? await store.setJSON(key, { ...clean, updatedAt:new Date().toISOString() }, { onlyIfMatch:current.etag })
+    : await store.setJSON(key, clean, { onlyIfNew:true });
   return !!result.modified;
 }
 
@@ -38,8 +45,46 @@ export async function setQuotePaused(id,paused) {
   return updated;
 }
 
+export async function setQuoteFollowupState(id, state) {
+  if (!/^(gmail|admin)-[a-f0-9]{32}$/.test(String(id))) throw new Error('Référence de suivi invalide.');
+  if (!['pending','paused','stopped'].includes(state)) throw new Error('État de relance invalide.');
+  const store=quoteStore(), key=`quotes/${id}`;
+  const current=await store.getWithMetadata(key,{type:'json',consistency:'strong'});
+  if (!current?.data) return null;
+  if (current.data.status==='replied' || current.data.stage>=2) return current.data;
+  const updated={...current.data,status:state,updatedAt:new Date().toISOString()};
+  const result=await store.setJSON(key,updated,{onlyIfMatch:current.etag});
+  if (!result.modified) throw new Error('Le suivi a été modifié entre-temps. Recharge la liste.');
+  return updated;
+}
+
+export async function markQuoteFollowupSent(id, stage, at = new Date().toISOString(), messageId = '') {
+  if (!/^(gmail|admin)-[a-f0-9]{32}$/.test(String(id))) throw new Error('Référence de suivi invalide.');
+  const store=quoteStore(), key=`quotes/${id}`;
+  const current=await store.getWithMetadata(key,{type:'json',consistency:'strong'});
+  if (!current?.data) return null;
+  const nextStage=Math.max(Number(current.data.stage)||0, Number(stage)||0);
+  const updated={
+    ...current.data,
+    stage:nextStage,
+    status:nextStage>=2?'completed':'pending',
+    lastFollowupAt:at,
+    lastFollowupId:messageId || current.data.lastFollowupId || '',
+    updatedAt:at,
+  };
+  const result=await store.setJSON(key,updated,{onlyIfMatch:current.etag});
+  if (!result.modified) throw new Error('Le suivi a été modifié entre-temps. Recharge la liste.');
+  return updated;
+}
+
+function centralQuoteNumber(record) {
+  if (record?.source !== 'admin') return '';
+  return String(record.reference || '').replace(/^devis\s+/i, '').trim();
+}
+
 export function dueStage(quote,now) {
   if (quote.status !== 'pending' || quote.stage >= 2) return 0;
+  if (quote.validUntil && new Date(`${quote.validUntil}T23:59:59`) < now) return 0;
   const sent = Date.parse(quote.sentAt), last = quote.lastFollowupAt ? Date.parse(quote.lastFollowupAt) : sent;
   if (!Number.isFinite(sent) || !Number.isFinite(last)) return 0;
   // Première relance sept jours après envoi, deuxième sept jours après la première.
@@ -83,7 +128,14 @@ export async function runFollowups(now=new Date()) {
       if (!current?.data || dueStage(current.data,now)!==stage) continue;
       if (await hasClientReplied(current.data)) {
         const changed=await store.setJSON(key,{...current.data,status:'replied',updatedAt:now.toISOString()},{onlyIfMatch:current.etag});
-        if (changed.modified) replied++;
+        if (changed.modified) {
+          replied++;
+          const quoteNumber=centralQuoteNumber(current.data);
+          if (quoteNumber) {
+            try { await markCentralQuoteReplied(quoteNumber,{now:now.toISOString(),actor:'relances-automatiques'}); }
+            catch(e) { console.error('central-quote-replied-sync',quoteNumber,e); }
+          }
+        }
         continue;
       }
       const claim=await store.setJSON(`claims/${record.id}-${stage}`,{at:now.toISOString()},{onlyIfNew:true});
@@ -103,6 +155,11 @@ export async function runFollowups(now=new Date()) {
       }
       const sentMessage=await sendGmailMail({to:q.email,subject:q.subject,body,threadId:replyHeader?q.threadId:undefined,inReplyTo:replyHeader});
       await store.setJSON(key,{...q,stage,status:stage===2?'completed':'pending',lastFollowupAt:now.toISOString(),lastFollowupId:sentMessage.id||'',threadId:sentMessage.threadId||q.threadId});
+      const quoteNumber=centralQuoteNumber(q);
+      if (quoteNumber) {
+        try { await markCentralQuoteFollowup(quoteNumber,stage,{now:now.toISOString(),actor:'relances-automatiques'}); }
+        catch(e) { console.error('central-quote-followup-sync',quoteNumber,e); }
+      }
       sent++;
     } catch(e) { console.error('clean-cite-followup',record.id,e); errors++; }
   }
