@@ -16,7 +16,7 @@ test('les deux e-mails sont autorisés mais aucun client ordinaire', () => {
 });
 
 test('toutes les pages admin ont deux adresses autorisées', () => {
-  for (const page of ['index', 'devis', 'factures', 'prospection', 'mail-ia', 'tiktok']) {
+  for (const page of ['index', 'devis', 'factures', 'planning', 'clients', 'prospection', 'mail-ia', 'tiktok']) {
     assert.match(read(`admin/${page}.html`), /const ADMIN_EMAILS=new Set\(\[/);
     assert.match(read(`admin/${page}.html`), /ADMIN_EMAILS\.has\(/);
   }
@@ -24,10 +24,10 @@ test('toutes les pages admin ont deux adresses autorisées', () => {
 });
 
 test('les vérifications serveur restent présentes et utilisent la liste commune', () => {
-  for (const name of ['prospecting-api', 'admin-send-devis', 'admin-quotes', 'gmail-mail-ai', 'gmail-oauth', 'admin-invoices', 'tiktok-media', 'tiktok-agent']) {
+  for (const name of ['prospecting-api', 'admin-send-devis', 'admin-quotes', 'admin-operations', 'gmail-mail-ai', 'gmail-oauth', 'admin-invoices', 'tiktok-media', 'tiktok-agent']) {
     const source = read(`netlify/functions/${name}.mjs`);
     assert.match(source, /getUser\(\)/);
     assert.match(source, /isAdminEmail\(/);
   }
-  assert.match(read('netlify/functions/client-planning.js'), /ADMIN_EMAILS\.has\(email\)/);
+  assert.match(read('netlify/functions/client-planning.mjs'), /isAdminEmail\(email\)/);
 });

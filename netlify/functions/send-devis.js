@@ -25,6 +25,37 @@ function displayValue(value, fallback = "Non renseigné") {
   return value === 0 || value ? String(value) : fallback;
 }
 
+function clean(value, max = 1000) {
+  return String(value ?? "").trim().slice(0, max);
+}
+
+function sanitizePayload(payload = {}) {
+  return {
+    name: clean(payload.name, 200),
+    phone: clean(payload.phone, 80),
+    email: clean(payload.email, 254).toLowerCase(),
+    city: clean(payload.city, 300),
+    service: clean(payload.service, 80),
+    serviceLabel: clean(payload.serviceLabel, 200),
+    surface: clean(payload.surface, 40),
+    condition: clean(payload.condition, 120),
+    frequency: clean(payload.frequency, 120),
+    estimateText: clean(payload.estimateText, 120),
+    total: clean(payload.total, 40),
+    agents: clean(payload.agents, 20),
+    hours: clean(payload.hours, 20),
+    workDays: clean(payload.workDays, 20),
+    bins: clean(payload.bins, 20),
+    binPasses: clean(payload.binPasses, 20),
+    plan: clean(payload.plan, 120),
+    estimateDetail: clean(payload.estimateDetail, 3000),
+    photoCount: clean(payload.photoCount, 20),
+    aiAnalysis: clean(payload.aiAnalysis, 4500),
+    message: clean(payload.message, 5000),
+    website: clean(payload.website, 200),
+  };
+}
+
 function formatPayload(p) {
   const total = p.estimateText || (p.total && !Number.isNaN(Number(p.total)) ? `${Number(p.total).toFixed(2)} €` : "À confirmer");
   const extraLines = [];
@@ -87,9 +118,8 @@ async function sendWithBrevo(payload) {
   const recipients = [{ email: DEFAULT_EMAIL, name: "Clean-Cité" }];
 
   const customerEmail = String(payload.email || "").trim();
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
-    recipients.push({ email: customerEmail, name: payload.name || "Client Clean-Cité" });
-  }
+  // Ne pas envoyer de copie automatique à l'adresse saisie dans le formulaire
+  // public : cela éviterait de transformer la fonction en relais de spam.
 
   const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
@@ -103,7 +133,7 @@ async function sendWithBrevo(payload) {
       subject: formatted.subject,
       htmlContent: formatted.html,
       textContent: formatted.text,
-      replyTo: customerEmail ? { email: customerEmail, name: payload.name || "Client Clean-Cité" } : undefined
+      replyTo: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail) ? { email: customerEmail, name: payload.name || "Client Clean-Cité" } : undefined
     })
   });
 
@@ -128,7 +158,12 @@ exports.handler = async function handler(event) {
 
   let payload = {};
   try {
-    payload = JSON.parse(event.body || "{}");
+    payload = sanitizePayload(JSON.parse(event.body || "{}"));
+
+    // Champ piège anti-robot : un humain ne le remplit pas.
+    if (payload.website) {
+      return json(200, { sent: true, message: "Demande envoyée à Clean-Cité." });
+    }
 
     if (!payload.name && !payload.phone && !payload.email) {
       return json(400, { error: "Merci d'indiquer au moins un nom, un téléphone ou un email." });
@@ -152,13 +187,12 @@ exports.handler = async function handler(event) {
     return json(200, {
       sent: true,
       message: "Demande envoyée à Clean-Cité.",
-      brevo
+      messageId: brevo.messageId || null
     });
   } catch (error) {
     return json(error.status || 500, {
       error: "Erreur lors de l'envoi.",
       message: error.message,
-      details: error.details || null,
       mailto: buildMailto(payload)
     });
   }

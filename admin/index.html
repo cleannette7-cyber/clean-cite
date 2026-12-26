@@ -17,6 +17,7 @@
     .app{min-height:100vh}.topbar{background:var(--navy);color:#fff;box-shadow:0 6px 24px rgba(11,36,71,.18)}.topbar-inner{max-width:1180px;margin:auto;min-height:76px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:950}.brand img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:13px;padding:4px}.top-actions{display:flex;gap:9px;flex-wrap:wrap}.top-actions a,.top-actions button{border:1px solid rgba(255,255,255,.24);background:transparent;color:#fff;border-radius:999px;padding:9px 14px;text-decoration:none;font-weight:850;cursor:pointer}
     .wrap{max-width:1180px;margin:0 auto;padding:44px 22px 72px}.eyebrow{color:var(--gold);font-weight:950;text-transform:uppercase;letter-spacing:.11em;font-size:12px}.hero{margin-bottom:28px}.hero h1{margin:8px 0 10px;font-size:clamp(32px,5vw,52px);letter-spacing:-.045em;color:var(--navy)}.hero p{margin:0;max-width:760px;color:var(--muted);font-size:17px;line-height:1.6}.user-pill{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#e9f7ef;color:var(--success);border:1px solid #b7e4c7;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:270px;position:relative;overflow:hidden}.card:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-55px;bottom:-60px;background:rgba(184,138,59,.09)}.icon{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:var(--cream);font-size:28px;margin-bottom:18px}.card h2{margin:0 0 9px;color:var(--navy);font-size:24px}.card p{color:var(--muted);line-height:1.55;margin:0 0 20px;flex:1;max-width:520px}.card .btn{align-self:flex-start;position:relative;z-index:2}.card.primary{border:2px solid var(--gold);background:linear-gradient(145deg,#fff 55%,#fbf5e9)}.card.primary .badge{position:absolute;right:18px;top:18px;background:var(--gold);color:#fff;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:950;text-transform:uppercase;letter-spacing:.08em}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 22px}.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(11,36,71,.06)}.kpi small{display:block;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:11px}.kpi strong{display:block;color:var(--navy);font-size:30px;margin:7px 0 3px}.kpi span{color:var(--muted);font-size:13px;line-height:1.4}.kpi a{color:var(--navy);font-weight:900;text-decoration:none}.upcoming{margin:0 0 22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 8px 30px rgba(11,36,71,.06)}.upcoming h2{margin:0 0 10px;color:var(--navy);font-size:20px}.upcoming ul{margin:0;padding-left:20px;color:var(--muted);line-height:1.7}@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.kpis{grid-template-columns:1fr}}
     .quick{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 8px 30px rgba(11,36,71,.06)}.quick p{margin:0;color:var(--muted);font-size:14px}.quick strong{color:var(--navy)}
     @media(max-width:760px){.grid{grid-template-columns:1fr}.topbar-inner{align-items:flex-start}.brand span{font-size:14px}.top-actions{justify-content:flex-end}.wrap{padding-top:30px}.card{min-height:230px}.quick{align-items:flex-start;flex-direction:column}}
   </style>
@@ -44,9 +45,17 @@
       <section class="hero">
         <div class="eyebrow">Tableau de bord</div>
         <h1>Que veux-tu faire ?</h1>
-        <p>Les devis, les factures, le Mail IA, la prospection commerciale multi-activités et la gestion du site sont réunis dans un véritable tableau de bord administrateur.</p>
+        <p>Devis, relances, planning, clients, factures, Mail IA et prospection sont réunis au même endroit pour piloter Clean-Cité sans ressaisir les informations.</p>
         <div class="user-pill" id="userPill">✓ Administrateur connecté</div>
       </section>
+
+      <section class="kpis" aria-label="Indicateurs Clean-Cité">
+        <div class="kpi"><small>Devis en attente</small><strong id="kpiQuotes">…</strong><span id="kpiQuotesDetail">Chargement…</span><br><a href="/admin/devis.html">Voir les devis</a></div>
+        <div class="kpi"><small>Relances dues</small><strong id="kpiFollowups">…</strong><span>Devis envoyés à relancer maintenant</span><br><a href="/admin/devis.html">Traiter les relances</a></div>
+        <div class="kpi"><small>Factures impayées</small><strong id="kpiInvoices">…</strong><span id="kpiInvoicesDetail">Chargement…</span><br><a href="/admin/factures.html">Voir les factures</a></div>
+        <div class="kpi"><small>Interventions</small><strong id="kpiInterventions">…</strong><span id="kpiInterventionsDetail">Chargement…</span><br><a href="/admin/planning.html">Ouvrir le planning</a></div>
+      </section>
+      <section class="upcoming"><h2>Prochaines interventions</h2><div id="upcomingList">Chargement du planning…</div></section>
 
       <section class="grid">
         <article class="card primary">
@@ -62,6 +71,21 @@
           <h2>Créer une facture</h2>
           <p>Établis une facture directement ou depuis un devis transféré en un clic, conserve la remise et les lignes, attribue un numéro unique, puis imprime-la en PDF, envoie-la par e-mail ou partage-la sur WhatsApp.</p>
           <a class="btn btn-primary" href="/admin/factures.html">Ouvrir le module factures</a>
+        </article>
+
+        <article class="card primary">
+          <span class="badge">Nouveau</span>
+          <div class="icon">🗓️</div>
+          <h2>Planning des interventions</h2>
+          <p>Planifie les passages, accès, agents assignés, checklists et récurrences. Les interventions visibles apparaissent aussi dans l’espace du client concerné.</p>
+          <a class="btn btn-gold" href="/admin/planning.html">Ouvrir le planning</a>
+        </article>
+
+        <article class="card">
+          <div class="icon">👥</div>
+          <h2>Fiches clients</h2>
+          <p>Centralise coordonnées, adresses, accès, notes et prestations récurrentes, puis crée un devis ou une intervention préremplis.</p>
+          <a class="btn btn-primary" href="/admin/clients.html">Ouvrir les clients</a>
         </article>
 
         <article class="card primary">
@@ -97,8 +121,8 @@
       </section>
 
       <div class="quick">
-        <p><strong>Accès direct :</strong> si besoin, le module devis est toujours accessible à l’adresse <b>/admin/devis.html</b>.</p>
-        <a class="btn btn-light" href="/espace-client.html">Espace client</a>
+        <p><strong>Sauvegarde :</strong> exporte devis, factures, clients et interventions dans un fichier JSON à conserver en lieu sûr.</p>
+        <div class="actions" style="margin-top:0"><button class="btn btn-gold" type="button" id="exportBtn">⬇️ Exporter la sauvegarde</button><a class="btn btn-light" href="/espace-client.html">Espace client</a></div>
       </div>
     </main>
   </div>
@@ -109,7 +133,12 @@ const $=id=>document.getElementById(id);
 function normalizeEmail(v){return String(v||'').trim().toLowerCase()}
 function isAdmin(u){return !!u&&ADMIN_EMAILS.has(normalizeEmail(u.email))}
 function gate(msg,buttons=''){$('gateMessage').innerHTML=msg;$('gateActions').innerHTML=buttons}
-function showDashboard(u){$('authGate').classList.add('hidden');$('app').classList.remove('hidden');$('userPill').textContent='✓ Administrateur connecté · '+u.email}
+function showDashboard(u){$('authGate').classList.add('hidden');$('app').classList.remove('hidden');$('userPill').textContent='✓ Administrateur connecté · '+u.email;loadDashboard()}
+const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+async function operationsApi(action){const u=window.netlifyIdentity&&window.netlifyIdentity.currentUser();if(!u||!u.jwt)throw new Error('Session expirée');const token=await u.jwt();const r=await fetch('/.netlify/functions/admin-operations',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`},body:JSON.stringify({action})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Service admin indisponible');return data}
+async function loadDashboard(){try{const {dashboard:d}=await operationsApi('dashboard');$('kpiQuotes').textContent=d.quotes.pending;$('kpiQuotesDetail').textContent=money(d.quotes.pendingAmount)+' TTC en attente';$('kpiFollowups').textContent=d.quotes.dueFollowups;$('kpiInvoices').textContent=d.invoices.unpaid;$('kpiInvoicesDetail').textContent=money(d.invoices.unpaidAmount)+' restant à encaisser'+(d.invoices.overdue?' · '+d.invoices.overdue+' en retard':'');$('kpiInterventions').textContent=d.interventions.today;$('kpiInterventionsDetail').textContent='aujourd’hui · '+d.interventions.next7Days+' dans les 7 prochains jours · '+d.clients.active+' client(s) actif(s)';const upcoming=d.interventions.upcoming||[];$('upcomingList').innerHTML=upcoming.length?'<ul>'+upcoming.map(x=>`<li><strong>${esc(new Date(x.date+'T12:00:00').toLocaleDateString('fr-FR'))}${x.startTime?' à '+esc(x.startTime):''}</strong> — ${esc(x.clientName)} · ${esc(x.service)}${x.city?' · '+esc(x.city):''}</li>`).join('')+'</ul>':'Aucune intervention à venir dans le planning.'}catch(e){$('upcomingList').textContent='Indicateurs indisponibles : '+e.message}}
+async function exportBackup(){const btn=$('exportBtn');btn.disabled=true;try{const {backup}=await operationsApi('export_backup');const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='sauvegarde-admin-clean-cite-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}catch(e){alert(e.message)}finally{btn.disabled=false}}
 async function logout(){if(window.netlifyIdentity)await window.netlifyIdentity.logout();location.href='/espace-client.html'}
 function initIdentity(){
   if(!window.netlifyIdentity){gate('Netlify Identity est indisponible.','<a class="btn btn-light" href="/">Retour au site</a>');return}
@@ -118,7 +147,7 @@ function initIdentity(){
   window.netlifyIdentity.on('logout',()=>location.href='/espace-client.html');
   window.netlifyIdentity.init();
 }
-$('logoutBtn').addEventListener('click',logout);
+$('logoutBtn').addEventListener('click',logout);$('exportBtn').addEventListener('click',exportBackup);
 initIdentity();
 </script>
 </body>
