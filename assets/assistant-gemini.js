@@ -170,7 +170,7 @@
                   <label for="ccai-workdays">Nombre de jours</label>
                   <input class="ccai-input" id="ccai-workdays" type="number" min="1" step="1" value="1">
                 </div>
-                <div class="ccai-worksite-note">Base : <strong>28 € HT/h par agent</strong> · journée type 7 h = <strong>196 € HT / agent / jour</strong>.</div>
+                <div class="ccai-worksite-note">Base : <strong>32 € HT/h par agent</strong> · journée type 7 h = <strong>224 € HT / agent / jour</strong>.</div>
               </div>
 
               <div class="ccai-worksite-grid" id="ccai-airbnb-row" style="display:none">
@@ -182,7 +182,7 @@
                 <div class="ccai-field"><label for="ccai-airbnb-kitchens">Cuisines</label><input class="ccai-input" id="ccai-airbnb-kitchens" type="number" min="0" value="1"></div>
                 <div class="ccai-field"><label for="ccai-airbnb-living">Salons / séjours</label><input class="ccai-input" id="ccai-airbnb-living" type="number" min="0" value="1"></div>
                 <div class="ccai-field"><label for="ccai-airbnb-floor-type">Type de sol</label><select class="ccai-input" id="ccai-airbnb-floor-type"><option value="standard">Standard / mixte</option><option value="pvc">PVC / vinyle</option><option value="tile">Carrelage</option><option value="wood">Parquet</option><option value="carpet">Moquette</option></select></div>
-                <div class="ccai-field"><label for="ccai-airbnb-floor-treatment">Traitement du sol</label><select class="ccai-input" id="ccai-airbnb-floor-treatment"><option value="none">Entretien courant</option><option value="strip">Décapage / remise en état — 6,50 €/m²</option><option value="strip_heavy">Décapage lourd — 8,50 €/m²</option></select></div>
+                <div class="ccai-field"><label for="ccai-airbnb-floor-treatment">Traitement du sol</label><select class="ccai-input" id="ccai-airbnb-floor-treatment"><option value="none">Entretien courant</option><option value="strip">Décapage / remise en état — 5,50 € HT/m²</option><option value="strip_heavy">Décapage lourd — 7 € HT/m²</option></select></div>
                 <div class="ccai-field"><label for="ccai-airbnb-strip-area">Surface de sol à décaper (m²)</label><input class="ccai-input" id="ccai-airbnb-strip-area" type="number" min="0" value="0"></div>
                 <div class="ccai-field"><label for="ccai-airbnb-rotations">Rotations à chiffrer</label><input class="ccai-input" id="ccai-airbnb-rotations" type="number" min="1" value="1"></div>
                 <div class="ccai-worksite-note"><strong>Important :</strong> « 140 m² sur 3 niveaux » est calculé comme <strong>140 m² par niveau = 420 m²</strong>. Si 140 m² représente le total des 3 niveaux, choisissez « Surface totale ». Le décapage est chiffré séparément et une seule fois.</div>
@@ -609,7 +609,7 @@
     const levelExtra=Math.max(0,levels-1)*12;
     const configurationExtra=bedroomExtra+bathroomExtra+toiletExtra+kitchenExtra+livingExtra+levelExtra;
     const rotationPrice=Math.round(base+configurationExtra);
-    const floorRate = floorTreatment === "strip_heavy" ? 8.5 : floorTreatment === "strip" ? 6.5 : 0;
+    const floorRate = floorTreatment === "strip_heavy" ? 7 : floorTreatment === "strip" ? 5.5 : 0;
     const floorExtra = floorRate > 0 ? Math.round(stripArea * floorRate * 100) / 100 : 0;
     return {base,typology,totalArea,rotationPrice,configurationExtra,bedroomExtra,bathroomExtra,toiletExtra,kitchenExtra,livingExtra,levelExtra,floorRate,floorExtra,stripArea,surfaceInput,surfaceMode};
   }
@@ -646,35 +646,35 @@
 
     if (selected.type === "office" && surface > 0) {
       if (frequencyCode === "once") {
-        rate = 1.5;
-        total = Math.max(surface * rate, 150);
+        rate = 1.9;
+        total = Math.max(surface * rate, 180);
         billingUnit = "intervention ponctuelle";
         estimateText = money(total);
-        detail = `${surface} m² × 1,50 €/m². Minimum ponctuel de 150 € appliqué si nécessaire.`;
+        detail = `${surface} m² × 1,90 € HT/m². Minimum ponctuel de 180 € HT appliqué si nécessaire.`;
       } else {
-        rate = 1;
-        total = surface * rate;
-        billingUnit = "par passage";
-        estimateText = `${money(total)} / passage`;
-        detail = `${surface} m² × 1 €/m² par passage. Contrat régulier : devis final selon la fréquence et les tâches.`;
+        rate = surface < 100 ? 3.9 : surface <= 500 ? 2.5 : surface <= 1000 ? 2.25 : 1.7;
+        total = Math.round(surface * rate);
+        billingUnit = "par mois";
+        estimateText = `dès ${money(total)} / mois`;
+        detail = `${surface} m² · base indicative ${String(rate).replace(".", ",")} € HT/m²/mois selon surface, avant ajustement selon la fréquence et les tâches.`;
       }
     }
 
     if (selected.type === "surface_state" && surface > 0) {
-      rate = conditionCode === "light" ? 4.5 : conditionCode === "dirty" ? 9 : 6;
-      total = Math.max(surface * rate, 150);
+      rate = conditionCode === "light" ? 4.5 : conditionCode === "dirty" ? 10 : 6.5;
+      total = Math.max(surface * rate, 250);
       billingUnit = "intervention";
       estimateText = money(total);
-      detail = `${surface} m² × ${String(rate).replace(".", ",")} €/m² (${getConditionLabel(conditionCode)}). Minimum ponctuel de 150 € si nécessaire.`;
+      detail = `${surface} m² × ${String(rate).replace(".", ",")} €/m² (${getConditionLabel(conditionCode)}). Minimum fin de chantier de 250 € HT si nécessaire.`;
     }
 
     if (selected.type === "hourly" && hours > 0) {
-      rate = 28;
+      rate = 32;
       const raw = agents * hours * workDays * rate;
       total = Math.max(raw, 150);
       billingUnit = "intervention";
       estimateText = money(total);
-      detail = `${agents} agent(s) × ${hours} h/jour × ${workDays} jour(s) × 28 € HT/h. Journée type 7 h = 196 € HT par agent. Minimum ponctuel de 150 € si nécessaire.`;
+      detail = `${agents} agent(s) × ${hours} h/jour × ${workDays} jour(s) × 32 € HT/h. Journée type 7 h = 224 € HT par agent. Minimum ponctuel de 150 € si nécessaire.`;
     }
 
     if (selected.type === "airbnb" && surface > 0) {
@@ -691,23 +691,23 @@
     }
 
     if (selected.type === "restoration" && surface > 0) {
-      rate = conditionCode === "dirty" ? 8.5 : 6.5;
-      total = Math.max(surface * rate, 150);
+      rate = conditionCode === "dirty" ? 7 : 5.5;
+      total = Math.max(surface * rate, 180);
       billingUnit = "intervention";
       estimateText = money(total);
       detail = `${surface} m² × ${String(rate).replace(".", ",")} €/m². Décapage lourd ou accès complexe : sur devis.`;
     }
 
     if (selected.type === "glass" && surface > 0) {
-      rate = conditionCode === "dirty" ? 6.5 : 4;
-      total = Math.max(surface * rate, 150);
+      rate = conditionCode === "dirty" ? 7 : 4.5;
+      total = Math.max(surface * rate, 90);
       billingUnit = "intervention";
       estimateText = money(total);
       detail = `${surface} m² × ${String(rate).replace(".", ",")} €/m². Hauteur, nacelle ou accès difficile : sur devis.`;
     }
 
     if (selected.type === "terrace" && surface > 0) {
-      rate = conditionCode === "dirty" ? 6.5 : 4.9;
+      rate = conditionCode === "dirty" ? 9.9 : 6.9;
       total = Math.max(surface * rate, 150);
       billingUnit = "intervention";
       estimateText = money(total);
@@ -726,24 +726,24 @@
         if (bins <= 4 && binPasses <= 1) {
           total = 79;
           plan = "Starter";
-          detail = "Starter : jusqu'à 4 bacs, 1 passage/semaine, sortie et rentrée, rapport mensuel.";
+          detail = "Starter : jusqu'à 4 bacs, 1 jour de collecte/semaine, sortie et rentrée, rapport mensuel.";
         } else if (bins <= 10 && binPasses <= 2) {
-          total = 159;
+          total = 139;
           plan = "Confort";
-          detail = "Confort : jusqu'à 10 bacs, 2 passages/semaine, nettoyage des bacs 1×/mois, rapport mensuel.";
+          detail = "Confort : jusqu'à 10 bacs, 2 jours de collecte/semaine, nettoyage des bacs 1×/mois, rapport mensuel.";
         } else if (bins <= 15 && binPasses <= 3) {
-          total = 249;
+          total = 199;
           plan = "Premium";
-          detail = "Premium : jusqu'à 15 bacs, 3 passages/semaine, nettoyage des bacs 2×/mois, rapport détaillé.";
+          detail = "Premium : jusqu'à 15 bacs, 3 jours de collecte/semaine, nettoyage des bacs 2×/mois, rapport détaillé.";
         } else {
           total = null;
           plan = "Sur devis";
-          detail = "Plus de 15 bacs, plus de 3 passages/semaine ou besoin particulier : devis personnalisé.";
+          detail = "Plus de 15 bacs ou plus de 3 jours de collecte/semaine : Premium adapté sur devis, base dès 199 €/mois.";
         }
         billingUnit = "par mois";
         estimateText = total === null ? "Sur devis" : `${plan} — ${money(total)} / mois`;
       } else {
-        detail = "Indiquez le nombre de bacs et de passages par semaine pour choisir Starter, Confort ou Premium.";
+        detail = "Indiquez le nombre de bacs distincts et de jours de collecte par semaine pour choisir Starter, Confort ou Premium.";
       }
     }
 
