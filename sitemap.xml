@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Sitemap régénéré le 26/12/2026 : URLs propres sans .html, villes manquantes ajoutées.
+<!-- Sitemap régénéré le 29/12/2026 : dates lastmod alignées sur les modifications réelles (prix et pack confiance le 27/12, accueil le 28/12).
      Mettre à jour les lastmod à chaque modification réelle d'une page. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://clean-cite.org/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/avant-apres</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://clean-cite.org/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://clean-cite.org/avant-apres</loc><lastmod>2026-12-27</lastmod></url>
 
   <!-- Services -->
-  <url><loc>https://clean-cite.org/nettoyage-bureaux</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-parties-communes</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-fin-de-chantier</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-chantier-en-cours</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-vitrines</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/remise-en-etat</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-airbnb</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-bureaux</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-parties-communes</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-fin-de-chantier</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-chantier-en-cours</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-vitrines</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/remise-en-etat</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-airbnb</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://clean-cite.org/nettoyage-parkings-garages</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-tapis-canapes</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-terrasses</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/sortie-de-poubelles</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-tapis-canapes</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-terrasses</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/sortie-de-poubelles</loc><lastmod>2026-12-27</lastmod></url>
 
   <!-- Zones -->
-  <url><loc>https://clean-cite.org/nettoyage-ile-de-france</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-bobigny</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-paris</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-saint-denis</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-pantin</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-montreuil</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-bondy</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-noisy-le-sec</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-aubervilliers</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-drancy</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-ile-de-france</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-bobigny</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-paris</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-saint-denis</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-pantin</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-montreuil</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-bondy</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-noisy-le-sec</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-aubervilliers</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-drancy</loc><lastmod>2026-12-27</lastmod></url>
 
-  <url><loc>https://clean-cite.org/nettoyage-le-bourget</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-la-courneuve</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://clean-cite.org/nettoyage-aulnay-sous-bois</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-le-bourget</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-la-courneuve</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://clean-cite.org/nettoyage-aulnay-sous-bois</loc><lastmod>2026-12-27</lastmod></url>
 
   <!-- Légal -->
   <url><loc>https://clean-cite.org/mentions-legales</loc><lastmod>2026-12-26</lastmod></url>
